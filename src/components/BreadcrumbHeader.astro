@@ -1,0 +1,44 @@
+---
+interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  title: string;
+  subtitle?: string;
+  breadcrumbs: BreadcrumbItem[];
+}
+
+const { title, subtitle, breadcrumbs } = Astro.props;
+---
+
+<section class="page-header-earth">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb earth-breadcrumb">
+        {breadcrumbs.map((item, index) => {
+          const isLast = index === breadcrumbs.length - 1;
+          return isLast ? (
+            <li class="breadcrumb-item active" aria-current="page">
+              {item.label}
+            </li>
+          ) : (
+            <li class="breadcrumb-item">
+              <a href={item.href || '/'}>{item.label}</a>
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
+
+    <h1 class="display-6 fw-bold text-white mb-2" style="letter-spacing: -0.02em;">
+      {title}
+    </h1>
+    {subtitle && (
+      <p class="mb-0" style="color: #e4d5c6; max-width: 680px; line-height: 1.7;">
+        {subtitle}
+      </p>
+    )}
+  </div>
+</section>

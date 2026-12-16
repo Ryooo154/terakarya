@@ -1,0 +1,372 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import BreadcrumbHeader from '../../components/BreadcrumbHeader.astro';
+import Icon from '../../components/Icon.astro';
+import { BLOG_POSTS, type BlogPost } from '../../data/blog';
+import { SOUVENIR_PACKAGES } from '../../data/packages';
+import { SITE } from '../../data/site';
+
+export function getStaticPaths() {
+  return BLOG_POSTS.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+const relatedPosts = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
+const recommendedPackages = SOUVENIR_PACKAGES.slice(0, 3);
+const waBlogUrl = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(
+  `Halo Admin TeraKarya Souvenir, saya baru membaca artikel "${post.title}" dan ingin berkonsultasi mengenai souvenir kantor.`
+)}`;
+---
+
+<Layout
+  title={`${post.title} — Blog TeraKarya Souvenir`}
+  description={post.excerpt}
+  currentPath={`/blog/${post.slug}`}
+>
+  <BreadcrumbHeader
+    title={post.title}
+    subtitle={`${post.publishedAt} • ${post.readTime} • Oleh ${post.author} (${post.authorRole})`}
+    breadcrumbs={[
+      { label: 'Beranda', href: '/' },
+      { label: 'Blog', href: '/blog' },
+      { label: post.title },
+    ]}
+  />
+
+  <article class="py-5 bg-earth-cream">
+    <div class="container">
+      <!-- Daftar Isi Ringkas Khusus Mobile (< lg) agar mudah diakses di atas artikel -->
+      <div class="d-lg-none mb-4">
+        <div class="earth-card p-3">
+          <button
+            class="btn w-100 d-flex align-items-center justify-content-between fw-bold text-espresso p-1 border-0 shadow-none"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mobileTocCollapse"
+            aria-expanded="false"
+            aria-controls="mobileTocCollapse"
+          >
+            <span class="d-inline-flex align-items-center gap-2 small">
+              <Icon name="list" />
+              <span>Daftar Isi Artikel</span>
+            </span>
+            <span class="small text-terracotta">Tampilkan</span>
+          </button>
+          <div class="collapse mt-2" id="mobileTocCollapse">
+            <nav aria-label="Daftar Isi Mobile" class="d-flex flex-column gap-1 pt-2 border-top" style="border-color: var(--earth-border) !important;">
+              {post.sections.map((sec) => (
+                <a href={`#${sec.id}`} class="toc-link-earth">
+                  {sec.heading}
+                </a>
+              ))}
+            </nav>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tata Letak 2 Kolom: Kiri Isi Artikel + FAQ, Kanan Sticky Daftar Isi & CTA -->
+      <div class="row g-4 g-lg-5">
+        <!-- Kolom Kiri: Foto Artikel, Isi Artikel, & FAQ Dropdown -->
+        <div class="col-12 col-lg-8">
+          <!-- Foto Artikel yang Sesuai dengan Halaman Blog -->
+          <div class="rounded-4 overflow-hidden border shadow-sm mb-4 bg-white" style="border-color: var(--earth-border) !important;">
+            <img
+              src={post.image}
+              alt={post.imageAlt}
+              class="w-100 d-block object-fit-cover"
+              style="aspect-ratio: 16 / 10;"
+            />
+          </div>
+
+          <!-- Key Takeaway Callout -->
+          <div class="p-4 rounded-4 bg-earth-sand border-start border-4 mb-4" style="border-color: var(--earth-terracotta) !important;">
+            <div class="small fw-bold text-uppercase text-terracotta mb-1" style="letter-spacing: 0.06em;">
+              Poin Utama Artikel
+            </div>
+            <p class="mb-0 text-espresso fw-medium" style="line-height: 1.7;">
+              {post.callout}
+            </p>
+          </div>
+
+          <!-- Isi Artikel -->
+          <div class="earth-card p-4 p-md-5 mb-5">
+            <div class="d-flex flex-column gap-4">
+              {post.sections.map((sec) => (
+                <section id={sec.id} style="scroll-margin-top: 96px;" data-toc-section>
+                  <h2 class="h4 fw-bold text-espresso mb-3">{sec.heading}</h2>
+                  {sec.paragraphs.map((p) => (
+                    <p class="text-earth-muted mb-3" style="line-height: 1.8;">
+                      {p}
+                    </p>
+                  ))}
+                  {sec.bullets && (
+                    <ul class="list-unstyled d-flex flex-column gap-2 mb-3 ps-1">
+                      {sec.bullets.map((bullet) => (
+                        <li class="d-flex align-items-start gap-2 text-espresso small">
+                          <span class="text-sage flex-shrink-0 mt-1"><Icon name="check" /></span>
+                          <span style="line-height: 1.65;">{bullet}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {sec.subsections && (
+                    <div class="d-flex flex-column gap-3 mt-3">
+                      {sec.subsections.map((sub) => (
+                        <div class="p-3 p-md-4 rounded-3 bg-earth-cream border" style="border-color: var(--earth-border) !important;">
+                          <h3 class="h6 fw-bold text-espresso mb-2">{sub.subheading}</h3>
+                          {sub.paragraphs.map((sp) => (
+                            <p class="small text-earth-muted mb-0" style="line-height: 1.72;">
+                              {sp}
+                            </p>
+                          ))}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  {sec.table && (
+                    <div class="table-responsive mt-3 rounded-3 border" style="border-color: var(--earth-border) !important;">
+                      <table class="table table-hover align-middle mb-0 small">
+                        <thead style="background-color: var(--earth-sand);">
+                          <tr>
+                            {sec.table.headers.map((head) => (
+                              <th scope="col" class="py-3 px-3 text-espresso fw-bold border-0">
+                                {head}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {sec.table.rows.map((row) => (
+                            <tr>
+                              {row.map((cell, cellIdx) => (
+                                <td class:list={['py-3 px-3', cellIdx === 0 ? 'fw-bold text-espresso' : 'text-earth-muted']}>
+                                  {cell}
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                </section>
+              ))}
+            </div>
+          </div>
+
+          <!-- FAQ Dropdown di Bawah Isi Artikel -->
+          <section class="mb-4" aria-labelledby="blogFaqTitle">
+            <div class="mb-3">
+              <span class="earth-badge-soft mb-2">FAQ Terkait Topik Ini</span>
+              <h2 id="blogFaqTitle" class="h4 fw-bold text-espresso mb-0">
+                Pertanyaan yang Sering Diajukan
+              </h2>
+            </div>
+
+            <div class="accordion earth-accordion" id="blogFaqAccordion">
+              {post.faqs.map((faq, idx) => {
+                const headId = `blogFaqHead${idx}`;
+                const bodyId = `blogFaqBody${idx}`;
+                const isFirst = idx === 0;
+                return (
+                  <div class="accordion-item">
+                    <h3 class="accordion-header" id={headId}>
+                      <button
+                        class:list={['accordion-button', !isFirst && 'collapsed']}
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target={`#${bodyId}`}
+                        aria-expanded={isFirst ? 'true' : 'false'}
+                        aria-controls={bodyId}
+                      >
+                        {faq.question}
+                      </button>
+                    </h3>
+                    <div
+                      id={bodyId}
+                      class:list={['accordion-collapse collapse', isFirst && 'show']}
+                      aria-labelledby={headId}
+                      data-bs-parent="#blogFaqAccordion"
+                    >
+                      <div class="accordion-body">
+                        {faq.answer}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        </div>
+
+        <!-- Kolom Kanan: Sticky Sidebar (Daftar Isi + CTA yang Mengikuti Scroll) -->
+        <div class="col-12 col-lg-4">
+          <aside class="sticky-sidebar-earth d-flex flex-column gap-4">
+            <!-- Daftar Isi (Desktop) -->
+            <div class="earth-card p-4 d-none d-lg-block">
+              <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom" style="border-color: var(--earth-border) !important;">
+                <span class="text-terracotta"><Icon name="list" /></span>
+                <h2 class="h6 fw-bold text-espresso text-uppercase mb-0" style="letter-spacing: 0.05em;">
+                  Daftar Isi
+                </h2>
+              </div>
+
+              <nav aria-label="Daftar Isi Artikel" class="d-flex flex-column gap-1">
+                {post.sections.map((sec, idx) => (
+                  <a
+                    href={`#${sec.id}`}
+                    class:list={['toc-link-earth', idx === 0 && 'is-active']}
+                    data-toc-link={sec.id}
+                  >
+                    {sec.heading}
+                  </a>
+                ))}
+              </nav>
+            </div>
+
+            <!-- CTA Konsultasi yang Ikut Sticky di Kolom Kanan -->
+            <div class="cta-earth-banner p-4 shadow-sm">
+              <span
+                class="badge rounded-pill px-3 py-1 mb-2 fw-semibold"
+                style="background-color: rgba(217, 155, 82, 0.22); color: #f3e4cd; font-size: 0.72rem;"
+              >
+                Konsultasi Souvenir Kantor
+              </span>
+              <h3 class="h5 fw-bold text-white mb-2">Butuh Rekomendasi Paket &amp; Mockup Gratis?</h3>
+              <p class="small mb-3" style="color: #e2d3c3; line-height: 1.65;">
+                Kirimkan logo perusahaan dan target jumlah peserta Anda. Admin kami siap bantu menyusun penawaran resmi.
+              </p>
+              <div class="d-grid gap-2">
+                <a
+                  href={waBlogUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-earth-amber btn-sm py-2.5 d-inline-flex align-items-center justify-content-center gap-2"
+                >
+                  <Icon name="whatsapp" />
+                  <span>Konsultasi via WhatsApp</span>
+                </a>
+                <a
+                  href="/paket"
+                  class="btn btn-outline-light btn-sm rounded-pill py-2 fw-semibold d-inline-flex align-items-center justify-content-center gap-1"
+                >
+                  <span>Lihat Paket Souvenir</span>
+                  <Icon name="arrow-right" />
+                </a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Artikel Terkait / Paket Rekomendasi di Bawah -->
+      {relatedPosts.length > 0 ? (
+        <section class="mt-5 pt-5 border-top" style="border-color: var(--earth-border) !important;" aria-labelledby="relatedArticlesTitle">
+          <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-4">
+            <h2 id="relatedArticlesTitle" class="h4 fw-bold text-espresso mb-0">
+              Artikel Terkait Lainnya
+            </h2>
+            <a href="/blog" class="small fw-bold text-terracotta text-decoration-none">
+              Lihat Semua Artikel &rarr;
+            </a>
+          </div>
+
+          <div class="row g-4">
+            {relatedPosts.map((rel) => (
+              <div class="col-12 col-md-4">
+                <article class="earth-card h-100 d-flex flex-column">
+                  <a href={`/blog/${rel.slug}`} class="earth-card-img-wrap d-block text-decoration-none">
+                    <img src={rel.image} alt={rel.title} />
+                  </a>
+                  <div class="p-4 d-flex flex-column justify-content-between flex-grow-1 gap-2">
+                    <div>
+                      <div class="small text-earth-muted mb-1">
+                        {rel.publishedAt} &bull; <span class="text-sage fw-semibold">{rel.readTime}</span>
+                      </div>
+                      <h3 class="h6 fw-bold text-espresso mb-2 lh-snug">
+                        <a href={`/blog/${rel.slug}`} class="text-decoration-none text-espresso">
+                          {rel.title}
+                        </a>
+                      </h3>
+                    </div>
+                    <a href={`/blog/${rel.slug}`} class="small fw-bold text-terracotta text-decoration-none d-inline-flex align-items-center gap-1">
+                      <span>Baca Artikel</span>
+                      <Icon name="arrow-right" />
+                    </a>
+                  </div>
+                </article>
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : (
+        <section class="mt-5 pt-5 border-top" style="border-color: var(--earth-border) !important;" aria-labelledby="relatedArticlesTitle">
+          <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-4">
+            <h2 id="relatedArticlesTitle" class="h4 fw-bold text-espresso mb-0">
+              Paket Welcome Kit &amp; Souvenir Terkait
+            </h2>
+            <a href="/paket" class="small fw-bold text-terracotta text-decoration-none">
+              Lihat Semua Paket &rarr;
+            </a>
+          </div>
+
+          <div class="row g-4">
+            {recommendedPackages.map((pkg) => (
+              <div class="col-12 col-md-4">
+                <article class="earth-card h-100 d-flex flex-column">
+                  <a href={`/paket/${pkg.slug}`} class="earth-card-img-wrap d-block text-decoration-none">
+                    <img src={pkg.image} alt={pkg.title} />
+                  </a>
+                  <div class="p-4 d-flex flex-column justify-content-between flex-grow-1 gap-2">
+                    <div>
+                      <div class="small text-sage fw-semibold mb-1">{pkg.category}</div>
+                      <h3 class="h6 fw-bold text-espresso mb-2 lh-snug">
+                        <a href={`/paket/${pkg.slug}`} class="text-decoration-none text-espresso">
+                          {pkg.title}
+                        </a>
+                      </h3>
+                    </div>
+                    <a href={`/paket/${pkg.slug}`} class="small fw-bold text-terracotta text-decoration-none d-inline-flex align-items-center gap-1">
+                      <span>Lihat Detail Paket</span>
+                      <Icon name="arrow-right" />
+                    </a>
+                  </div>
+                </article>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  </article>
+</Layout>
+
+<script>
+  const tocLinks = document.querySelectorAll('[data-toc-link]');
+  const sections = document.querySelectorAll('[data-toc-section]');
+
+  if (tocLinks.length > 0 && sections.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            tocLinks.forEach((link) => {
+              link.classList.toggle('is-active', link.getAttribute('data-toc-link') === id);
+            });
+          }
+        });
+      },
+      { rootMargin: '-18% 0px -65% 0px', threshold: 0.05 }
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+  }
+</script>

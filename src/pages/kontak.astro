@@ -1,0 +1,138 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BreadcrumbHeader from '../components/BreadcrumbHeader.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../data/site';
+import { SOUVENIR_PACKAGES } from '../data/packages';
+---
+
+<Layout
+  title="Kontak & Konsultasi Penawaran — TeraKarya Souvenir"
+  description="Hubungi tim TeraKarya Souvenir untuk konsultasi pengadaan souvenir kantor custom, permintaan mockup logo gratis, dan penawaran harga resmi."
+  currentPath="/kontak"
+>
+  <BreadcrumbHeader
+    title="Kontak & Request Penawaran"
+    subtitle="Isi detail kebutuhan souvenir kantor Anda dan kirim langsung ke admin WhatsApp kami untuk respon cepat beserta penawaran resmi."
+    breadcrumbs={[
+      { label: 'Beranda', href: '/' },
+      { label: 'Kontak' },
+    ]}
+  />
+
+  <section class="py-5 bg-earth-cream">
+    <div class="container">
+      <div class="row g-4 g-lg-5">
+        <div class="col-12 col-lg-7">
+          <div class="earth-card p-4 p-md-5">
+            <h2 class="h4 fw-bold text-espresso mb-2">Form Simulasi Kebutuhan Souvenir</h2>
+            <p class="small text-earth-muted mb-4">
+              Data di bawah ini akan otomatis terformat menjadi pesan konsultasi WhatsApp ke admin kami ({SITE.whatsappDisplay}).
+            </p>
+
+            <form id="contactWaForm" class="row g-3">
+              <div class="col-12 col-sm-6">
+                <label for="cName" class="form-label small fw-bold text-espresso">Nama Lengkap</label>
+                <input id="cName" type="text" class="form-control rounded-3" placeholder="Misal: Budi Santoso" required />
+              </div>
+              <div class="col-12 col-sm-6">
+                <label for="cCompany" class="form-label small fw-bold text-espresso">Nama Perusahaan / Instansi</label>
+                <input id="cCompany" type="text" class="form-control rounded-3" placeholder="Misal: PT Karya Mandiri" required />
+              </div>
+              <div class="col-12 col-sm-6">
+                <label for="cPackage" class="form-label small fw-bold text-espresso">Pilihan Paket</label>
+                <select id="cPackage" class="form-select rounded-3">
+                  <option value="Custom Kombinasi Paket">Custom / Rekomendasi Admin</option>
+                  {SOUVENIR_PACKAGES.map((pkg) => (
+                    <option value={pkg.title}>{pkg.title} (Mulai {pkg.priceDisplay})</option>
+                  ))}
+                </select>
+              </div>
+              <div class="col-12 col-sm-6">
+                <label for="cQty" class="form-label small fw-bold text-espresso">Perkiraan Jumlah (Set)</label>
+                <input id="cQty" type="number" min="25" value="50" class="form-control rounded-3" />
+              </div>
+              <div class="col-12">
+                <label for="cNote" class="form-label small fw-bold text-espresso">Catatan / Tanggal Target Acara</label>
+                <textarea
+                  id="cNote"
+                  rows="3"
+                  class="form-control rounded-3"
+                  placeholder="Misal: Butuh pengiriman ke Jakarta Selatan tanggal 25 bulan depan dengan laser grafir logo."
+                ></textarea>
+              </div>
+              <div class="col-12 pt-2">
+                <button type="submit" class="btn btn-earth-primary w-100 py-3 d-inline-flex align-items-center justify-content-center gap-2">
+                  <Icon name="whatsapp" />
+                  <span>Kirim Permintaan Penawaran via WhatsApp</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-5">
+          <div class="d-flex flex-column gap-4">
+            <div class="earth-card p-4">
+              <h3 class="h5 fw-bold text-espresso mb-3">Informasi Workshop &amp; Admin</h3>
+              <ul class="list-unstyled d-flex flex-column gap-3 small text-earth-muted mb-0">
+                <li class="d-flex align-items-start gap-2">
+                  <span class="text-terracotta flex-shrink-0 mt-1"><Icon name="map-pin" /></span>
+                  <div>
+                    <strong class="d-block text-espresso">Alamat Studio &amp; Workshop</strong>
+                    <span>{SITE.address}</span>
+                  </div>
+                </li>
+                <li class="d-flex align-items-start gap-2">
+                  <span class="text-success flex-shrink-0 mt-1"><Icon name="whatsapp" /></span>
+                  <div>
+                    <strong class="d-block text-espresso">WhatsApp Admin (Fast Response)</strong>
+                    <a href={`https://wa.me/${SITE.whatsappNumber}`} target="_blank" rel="noopener noreferrer" class="fw-bold text-terracotta text-decoration-none">
+                      {SITE.whatsappDisplay}
+                    </a>
+                  </div>
+                </li>
+                <li class="d-flex align-items-start gap-2">
+                  <span class="text-terracotta flex-shrink-0 mt-1"><Icon name="mail" /></span>
+                  <div>
+                    <strong class="d-block text-espresso">Email Pengadaan / PO</strong>
+                    <a href={`mailto:${SITE.email}`} class="text-espresso text-decoration-none">{SITE.email}</a>
+                  </div>
+                </li>
+                <li class="d-flex align-items-start gap-2">
+                  <span class="text-sage flex-shrink-0 mt-1"><Icon name="clock" /></span>
+                  <div>
+                    <strong class="d-block text-espresso">Jam Layanan</strong>
+                    <span>{SITE.hours}</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="earth-card p-4 bg-earth-sand">
+              <h3 class="h6 fw-bold text-espresso mb-2">Dukungan Dokumen Resmi B2B</h3>
+              <p class="small text-earth-muted mb-0" style="line-height: 1.68;">
+                Kami menyediakan Surat Penawaran Harga resmi, Invoice, Berita Acara Serah Terima (BAST), NPWP/PKP, serta Faktur Pajak untuk kelancaran administrasi perusahaan Anda.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script define:vars={{ waNum: SITE.whatsappNumber }}>
+  const form = document.getElementById('contactWaForm');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('cName')?.value?.trim() || '-';
+    const company = document.getElementById('cCompany')?.value?.trim() || '-';
+    const pkg = document.getElementById('cPackage')?.value || 'Custom';
+    const qty = document.getElementById('cQty')?.value || '50';
+    const note = document.getElementById('cNote')?.value?.trim() || '-';
+
+    const text = `Halo Admin TeraKarya Souvenir,%0A%0ASaya ingin konsultasi & meminta penawaran souvenir kantor:%0A- Nama: ${encodeURIComponent(name)}%0A- Perusahaan/Instansi: ${encodeURIComponent(company)}%0A- Pilihan Paket: ${encodeURIComponent(pkg)}%0A- Perkiraan Jumlah: ${encodeURIComponent(qty)} set%0A- Catatan/Deadline: ${encodeURIComponent(note)}`;
+    window.open(`https://wa.me/${waNum}?text=${text}`, '_blank', 'noopener,noreferrer');
+  });
+</script>

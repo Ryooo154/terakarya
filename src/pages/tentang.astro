@@ -1,0 +1,149 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BreadcrumbHeader from '../components/BreadcrumbHeader.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, ABOUT_SHORT, VALUE_PROPS } from '../data/site';
+
+const waAboutUrl = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(
+  'Halo Admin TeraKarya, saya ingin mengenal layanan pengadaan souvenir kantor & menjadwalkan konsultasi.'
+)}`;
+---
+
+<Layout
+  title="Tentang Kami — TeraKarya Souvenir Kantor"
+  description="Mengenal TeraKarya Souvenir, vendor corporate gift custom terpercaya dengan standar material Warm Earthy berkualitas dan layanan administrasi B2B lengkap."
+  currentPath="/tentang"
+>
+  <BreadcrumbHeader
+    title="Tentang TeraKarya Souvenir"
+    subtitle="Mitra kreatif dan pengadaan souvenir kantor custom yang memadukan estetika modern Warm Earthy, kualitas material unggul, serta ketepatan jadwal produksi."
+    breadcrumbs={[
+      { label: 'Beranda', href: '/' },
+      { label: 'Tentang Kami' },
+    ]}
+  />
+
+  <section class="py-5 bg-earth-cream">
+    <div class="container py-lg-3">
+      <div class="row g-4 g-lg-5 align-items-center">
+        <div class="col-12 col-lg-6">
+          <div class="rounded-4 overflow-hidden border shadow-sm" style="border-color: var(--earth-border) !important;">
+            <img
+              src={ABOUT_SHORT.image}
+              alt={ABOUT_SHORT.imageAlt}
+              class="w-100 d-block object-fit-cover"
+              style="aspect-ratio: 4 / 3;"
+            />
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6">
+          <span class="earth-badge-soft mb-3">Kisah &amp; Filosofi Kami</span>
+          <h2 class="h2 fw-bold text-espresso mb-3">
+            Mengubah Merchandise Rutin Menjadi Hadiah yang Layak Disimpan
+          </h2>
+          <p class="text-earth-muted mb-3" style="line-height: 1.75;">
+            {ABOUT_SHORT.paragraph1}
+          </p>
+          <p class="text-earth-muted mb-4" style="line-height: 1.75;">
+            {ABOUT_SHORT.paragraph2}
+          </p>
+
+          <div class="row g-3">
+            <div class="col-6">
+              <div class="p-3 rounded-4 bg-white border" style="border-color: var(--earth-border) !important;">
+                <div class="fw-bold fs-4 text-terracotta">450+</div>
+                <div class="small text-earth-muted">Perusahaan &amp; Instansi Dilayani</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="p-3 rounded-4 bg-white border" style="border-color: var(--earth-border) !important;">
+                <div class="fw-bold fs-4 text-sage">99,2%</div>
+                <div class="small text-earth-muted">Pengiriman Tepat Waktu</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-earth-sand border-top border-bottom" style="border-color: var(--earth-border) !important;">
+    <div class="container py-lg-3">
+      <div class="text-center mx-auto mb-4" style="max-width: 620px;">
+        <span class="earth-badge-soft mb-2">Standar Layanan</span>
+        <h2 class="h2 fw-bold text-espresso mb-2">Alur Kerja Transparan dari Konsep hingga Kirim</h2>
+      </div>
+
+      <div class="row g-4">
+        {[
+          {
+            step: '01',
+            title: 'Konsultasi & Kurasi Paket',
+            desc: 'Diskusikan tema acara, target audiens, jumlah pax, dan pagu anggaran bersama konsultan souvenir kami.',
+          },
+          {
+            step: '02',
+            title: 'Mockup Digital & Sample',
+            desc: 'Terima desain simulasi penempatan logo secara gratis sebelum Anda memutuskan masuk tahap produksi.',
+          },
+          {
+            step: '03',
+            title: 'Produksi Custom & QC Ketat',
+            desc: 'Pengerjaan laser grafir, emboss, atau UV print dengan inspeksi kualitas pada setiap unit dan kemasan.',
+          },
+          {
+            step: '04',
+            title: 'Pengiriman Aman Seluruh Indonesia',
+            desc: 'Pengemasan aman anti-benturan lengkap dengan opsi pengiriman serentak ke kantor atau satuan ke rumah karyawan.',
+          },
+        ].map((item) => (
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="earth-card h-100 p-4">
+              <div class="fw-bold fs-3 text-terracotta mb-2 font-serif-editorial">{item.step}</div>
+              <h3 class="h5 fw-bold text-espresso mb-2">{item.title}</h3>
+              <p class="small text-earth-muted mb-0" style="line-height: 1.65;">{item.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-earth-cream">
+    <div class="container">
+      <div class="row g-4 mb-5">
+        {VALUE_PROPS.map((prop) => (
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="earth-card h-100 p-4">
+              <div
+                class="d-inline-flex align-items-center justify-content-center rounded-3 mb-3 text-white"
+                style="width: 44px; height: 44px; background-color: var(--earth-espresso);"
+              >
+                <Icon name={prop.icon} />
+              </div>
+              <h3 class="h6 fw-bold text-espresso mb-2">{prop.title}</h3>
+              <p class="small text-earth-muted mb-0" style="line-height: 1.65;">{prop.description}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="cta-earth-banner p-4 p-md-5 text-center">
+        <h2 class="h3 fw-bold text-white mb-2">Ingin Meminta Company Profile &amp; Katalog PDF?</h2>
+        <p class="mb-4 mx-auto" style="max-width: 600px; color: #e2d3c3;">
+          Hubungi admin WhatsApp kami untuk mendapatkan pricelist terbaru, katalog lengkap, serta dokumen legalitas pengadaan perusahaan.
+        </p>
+        <a
+          href={waAboutUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-earth-amber d-inline-flex align-items-center gap-2 px-4 py-3"
+        >
+          <Icon name="whatsapp" />
+          <span>Chat Admin ({SITE.whatsappDisplay})</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

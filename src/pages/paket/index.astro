@@ -1,0 +1,161 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import BreadcrumbHeader from '../../components/BreadcrumbHeader.astro';
+import Icon from '../../components/Icon.astro';
+import { SITE } from '../../data/site';
+import { SOUVENIR_PACKAGES, PACKAGE_PRICE_DISCLAIMER } from '../../data/packages';
+
+const waCatalogUrl = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(
+  'Halo Admin TeraKarya, saya ingin konsultasi pemilihan paket souvenir kantor sesuai budget perusahaan kami.'
+)}`;
+---
+
+<Layout
+  title="Katalog Paket Souvenir Kantor — TeraKarya Souvenir"
+  description="Daftar lengkap paket souvenir kantor custom: executive gift box, onboarding welcome kit, seminar kit kanvas, dan eco-friendly gift set."
+  currentPath="/paket"
+>
+  <BreadcrumbHeader
+    title="Katalog Paket Souvenir Kantor"
+    subtitle="Pilih kombinasi produk yang paling sesuai untuk kebutuhan onboarding karyawan, seminar nasional, maupun apresiasi klien eksekutif."
+    breadcrumbs={[
+      { label: 'Beranda', href: '/' },
+      { label: 'Paket Souvenir' },
+    ]}
+  />
+
+  <section class="py-5 bg-earth-cream">
+    <div class="container">
+      <!-- Search Bar Katalog Paket -->
+      <div class="row justify-content-between align-items-center g-3 mb-4">
+        <div class="col-12 col-md-6">
+          <div class="position-relative">
+            <span class="position-absolute top-50 start-0 translate-middle-y ms-3 text-earth-muted">
+              <Icon name="search" />
+            </span>
+            <input
+              id="packageSearchInput"
+              type="search"
+              class="form-control rounded-pill ps-5 py-2.5 border"
+              style="border-color: var(--earth-border) !important;"
+              placeholder="Cari paket (mis. tumbler, onboarding, eco, seminar, kulit)..."
+              aria-label="Cari paket souvenir kantor"
+            />
+          </div>
+        </div>
+        <div class="col-12 col-md-auto">
+          <a
+            href={waCatalogUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-earth-primary d-inline-flex align-items-center gap-2 w-100 justify-content-center"
+          >
+            <Icon name="whatsapp" />
+            <span>Minta Paket Custom Budget</span>
+          </a>
+        </div>
+      </div>
+
+      <div id="packageEmptyState" class="d-none rounded-4 bg-white border p-5 text-center text-earth-muted mb-4">
+        Belum ditemukan paket yang cocok dengan kata kunci tersebut. Hubungi admin kami untuk meracik paket custom sesuai kebutuhan Anda.
+      </div>
+
+      <div class="row g-4">
+        {SOUVENIR_PACKAGES.map((pkg) => (
+          <div
+            class="col-12 col-md-6 col-lg-4"
+            data-pkg-card
+            data-pkg-search={`${pkg.title} ${pkg.category} ${pkg.shortDesc} ${pkg.itemsIncluded.join(' ')}`.toLowerCase()}
+          >
+            <article class="earth-card h-100 d-flex flex-column">
+              <a href={`/paket/${pkg.slug}`} class="earth-card-img-wrap d-block text-decoration-none">
+                <img src={pkg.image} alt={pkg.title} />
+                {pkg.badge && (
+                  <span
+                    class="position-absolute top-0 start-0 m-3 badge rounded-pill px-3 py-2 fw-bold"
+                    style="background-color: rgba(59, 40, 30, 0.9); color: #f3e4cd; font-size: 0.72rem;"
+                  >
+                    {pkg.badge}
+                  </span>
+                )}
+              </a>
+
+              <div class="p-4 d-flex flex-column flex-grow-1 justify-content-between gap-3">
+                <div>
+                  <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                    <span class="earth-badge-sage">{pkg.category}</span>
+                    <span class="small text-earth-muted fw-semibold">Min. {pkg.minPax} set</span>
+                  </div>
+                  <h2 class="h5 fw-bold text-espresso mb-2">
+                    <a href={`/paket/${pkg.slug}`} class="text-decoration-none text-espresso">
+                      {pkg.title}
+                    </a>
+                  </h2>
+                  <p class="small text-earth-muted mb-0" style="line-height: 1.65;">
+                    {pkg.shortDesc}
+                  </p>
+                </div>
+
+                <div class="pt-3 border-top" style="border-color: var(--earth-border) !important;">
+                  <div class="d-flex justify-content-between align-items-baseline mb-3">
+                    <div>
+                      <span class="d-block text-earth-muted" style="font-size: 0.74rem;">Estimasi mulai</span>
+                      <span class="fw-bold fs-5 text-terracotta">{pkg.priceDisplay}</span>
+                      <span class="small text-earth-muted">/set</span>
+                    </div>
+                    <span class="small text-earth-muted">{pkg.leadTime}</span>
+                  </div>
+
+                  <div class="d-grid gap-2 d-sm-flex">
+                    <a
+                      href={`/paket/${pkg.slug}`}
+                      class="btn btn-earth-espresso btn-sm flex-grow-1 d-inline-flex align-items-center justify-content-center gap-1 py-2"
+                    >
+                      <span>Lihat Detail Paket</span>
+                      <Icon name="arrow-right" />
+                    </a>
+                    <a
+                      href={`https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(
+                        `Halo Admin TeraKarya, saya ingin memastikan harga pasti paket "${pkg.title}".`
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn btn-earth-primary btn-sm d-inline-flex align-items-center justify-content-center gap-1 py-2 px-3"
+                    >
+                      <Icon name="whatsapp" />
+                      <span>WA</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-4 p-3 rounded-4 bg-earth-sand border text-center small text-espresso fst-italic" style="border-color: var(--earth-border) !important;">
+        {PACKAGE_PRICE_DISCLAIMER}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const pkgInput = document.getElementById('packageSearchInput') as HTMLInputElement | null;
+  const pkgCards = document.querySelectorAll('[data-pkg-card]');
+  const pkgEmpty = document.getElementById('packageEmptyState');
+
+  pkgInput?.addEventListener('input', () => {
+    const query = pkgInput.value.trim().toLowerCase();
+    let count = 0;
+
+    pkgCards.forEach((card) => {
+      const text = card.getAttribute('data-pkg-search') || '';
+      const matched = !query || text.includes(query);
+      card.classList.toggle('d-none', !matched);
+      if (matched) count++;
+    });
+
+    pkgEmpty?.classList.toggle('d-none', count > 0);
+  });
+</script>

@@ -1,0 +1,427 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import {
+  SITE,
+  HERO_DATA,
+  ABOUT_SHORT,
+  VALUE_PROPS,
+  CLIENT_LOGOS,
+  TESTIMONIALS,
+  LANDING_FAQS,
+} from '../data/site';
+import { SOUVENIR_PACKAGES, PACKAGE_PRICE_DISCLAIMER } from '../data/packages';
+
+const popularPackages = SOUVENIR_PACKAGES.filter((p) => p.popular).slice(0, 6);
+const waConsultUrl = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(
+  'Halo Admin TeraKarya Souvenir, saya ingin konsultasi gratis pengadaan souvenir kantor & minta mockup penawaran.'
+)}`;
+---
+
+<Layout currentPath="/">
+  <!-- 1. HERO BANNER (Foto kanan proporsional di desktop, adaptif di mobile) -->
+  <section class="hero-earth">
+    <div class="container">
+      <div class="row g-4 g-lg-5 align-items-center">
+        <!-- Kolom Kiri: Headline & CTA -->
+        <div class="col-12 col-lg-6">
+          <span class="earth-badge-soft mb-3">{HERO_DATA.badge}</span>
+          <h1 class="display-5 fw-bold text-espresso mb-3 lh-sm" style="letter-spacing: -0.025em;">
+            {HERO_DATA.headline}
+          </h1>
+          <p class="lead fs-6 text-earth-muted mb-4" style="line-height: 1.75;">
+            {HERO_DATA.subheadline}
+          </p>
+
+          <div class="d-grid gap-2 d-sm-flex flex-wrap mb-4">
+            <a
+              href={waConsultUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-earth-primary d-inline-flex align-items-center justify-content-center gap-2"
+            >
+              <Icon name="whatsapp" />
+              <span>Konsultasi via WhatsApp</span>
+            </a>
+            <a
+              href="#paket-populer"
+              class="btn btn-earth-outline d-inline-flex align-items-center justify-content-center gap-2"
+            >
+              <span>Lihat Paket Populer</span>
+              <Icon name="arrow-right" />
+            </a>
+          </div>
+
+          <div class="row g-3 pt-2 border-top" style="border-color: var(--earth-border) !important;">
+            {HERO_DATA.stats.map((stat) => (
+              <div class="col-4">
+                <div class="fw-bold text-espresso fs-5 lh-1 mb-1">{stat.value}</div>
+                <div class="text-earth-muted" style="font-size: 0.78rem; line-height: 1.3;">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Foto Hero Proporsional di Desktop -->
+        <div class="col-12 col-lg-6">
+          <div class="hero-media-frame">
+            <div class="hero-media-card">
+              <img
+                src={HERO_DATA.image}
+                alt={HERO_DATA.imageAlt}
+                width="1000"
+                height="750"
+              />
+            </div>
+
+            <div class="hero-floating-badge p-3 mt-3 d-flex align-items-center justify-content-between gap-3">
+              <div class="d-flex align-items-center gap-2">
+                <span
+                  class="d-inline-flex align-items-center justify-content-center rounded-circle text-white flex-shrink-0"
+                  style="width: 36px; height: 36px; background-color: var(--earth-sage);"
+                >
+                  <Icon name="check" />
+                </span>
+                <div>
+                  <div class="fw-bold text-espresso small lh-sm">Gratis Mockup Logo Perusahaan</div>
+                  <div class="text-earth-muted" style="font-size: 0.76rem;">Dikirim dalam 1x24 jam sebelum cetak</div>
+                </div>
+              </div>
+              <a href="/paket" class="text-terracotta fw-bold small text-decoration-none text-nowrap">
+                Katalog &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. PROFIL SINGKAT WEBSITE -->
+  <section class="py-5 bg-earth-cream">
+    <div class="container py-lg-4">
+      <div class="row g-4 g-lg-5 align-items-center">
+        <div class="col-12 col-lg-5">
+          <div class="rounded-4 overflow-hidden border shadow-sm" style="border-color: var(--earth-border) !important;">
+            <img
+              src={ABOUT_SHORT.image}
+              alt={ABOUT_SHORT.imageAlt}
+              class="w-100 d-block object-fit-cover"
+              style="aspect-ratio: 4 / 3;"
+            />
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-7">
+          <span class="earth-badge-soft mb-3">{ABOUT_SHORT.badge}</span>
+          <h2 class="h2 fw-bold text-espresso mb-3" style="letter-spacing: -0.02em;">
+            {ABOUT_SHORT.title}
+          </h2>
+          <p class="text-earth-muted mb-3" style="line-height: 1.75;">
+            {ABOUT_SHORT.paragraph1}
+          </p>
+          <p class="text-earth-muted mb-4" style="line-height: 1.75;">
+            {ABOUT_SHORT.paragraph2}
+          </p>
+
+          <ul class="list-unstyled d-flex flex-column gap-2 mb-4">
+            {ABOUT_SHORT.highlights.map((item) => (
+              <li class="d-flex align-items-start gap-2 text-espresso fw-medium small">
+                <span class="text-sage flex-shrink-0 mt-1"><Icon name="check" /></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+
+          <a href="/tentang" class="btn btn-earth-espresso d-inline-flex align-items-center gap-2">
+            <span>Pelajari Profil Lengkap Kami</span>
+            <Icon name="arrow-right" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. KEUNGGULAN KAMI -->
+  <section class="py-5 bg-earth-sand border-top border-bottom" style="border-color: var(--earth-border) !important;">
+    <div class="container py-lg-4">
+      <div class="text-center mx-auto mb-5" style="max-width: 640px;">
+        <span class="earth-badge-soft mb-2">Keunggulan Kami</span>
+        <h2 class="h2 fw-bold text-espresso mb-2" style="letter-spacing: -0.02em;">
+          Mengapa Tim HRD &amp; Procurement Memilih TeraKarya?
+        </h2>
+        <p class="text-earth-muted mb-0">
+          Standar pengerjaan rapi untuk memastikan hadiah perusahaan Anda mencerminkan kualitas brand yang sesungguhnya.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        {VALUE_PROPS.map((prop) => (
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="earth-card h-100 p-4 d-flex flex-column">
+              <div
+                class="d-inline-flex align-items-center justify-content-center rounded-3 mb-3 text-white flex-shrink-0"
+                style="width: 48px; height: 48px; background: linear-gradient(135deg, #3b281e, #b85d3b);"
+              >
+                <Icon name={prop.icon} />
+              </div>
+              <h3 class="h5 fw-bold text-espresso mb-2">{prop.title}</h3>
+              <p class="small text-earth-muted mb-0" style="line-height: 1.68;">
+                {prop.description}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PAKET POPULER -->
+  <section id="paket-populer" class="py-5 bg-earth-cream">
+    <div class="container py-lg-4">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+        <div style="max-width: 620px;">
+          <span class="earth-badge-soft mb-2">Paket Populer</span>
+          <h2 class="h2 fw-bold text-espresso mb-2" style="letter-spacing: -0.02em;">
+            Pilihan Paket Souvenir Kantor Terlaris
+          </h2>
+          <p class="text-earth-muted mb-0">
+            Seluruh paket sudah termasuk custom logo perusahaan dan kemasan rapi siap dibagikan.
+          </p>
+        </div>
+        <a href="/paket" class="btn btn-earth-outline d-inline-flex align-items-center gap-2 align-self-start align-self-md-end">
+          <span>Lihat Semua Paket</span>
+          <Icon name="arrow-right" />
+        </a>
+      </div>
+
+      <div class="row g-4">
+        {popularPackages.map((pkg) => (
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="earth-card h-100 d-flex flex-column">
+              <a href={`/paket/${pkg.slug}`} class="earth-card-img-wrap d-block text-decoration-none">
+                <img src={pkg.image} alt={pkg.title} />
+                {pkg.badge && (
+                  <span
+                    class="position-absolute top-0 start-0 m-3 badge rounded-pill px-3 py-2 fw-bold"
+                    style="background-color: rgba(59, 40, 30, 0.9); color: #f3e4cd; font-size: 0.72rem;"
+                  >
+                    {pkg.badge}
+                  </span>
+                )}
+              </a>
+
+              <div class="p-4 d-flex flex-column flex-grow-1 justify-content-between gap-3">
+                <div>
+                  <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                    <span class="earth-badge-sage">{pkg.category}</span>
+                    <span class="small text-earth-muted fw-semibold">Min. {pkg.minPax} set</span>
+                  </div>
+                  <h3 class="h5 fw-bold text-espresso mb-2">
+                    <a href={`/paket/${pkg.slug}`} class="text-decoration-none text-espresso">
+                      {pkg.title}
+                    </a>
+                  </h3>
+                  <p class="small text-earth-muted mb-0" style="line-height: 1.65;">
+                    {pkg.shortDesc}
+                  </p>
+                </div>
+
+                <div class="pt-3 border-top" style="border-color: var(--earth-border) !important;">
+                  <div class="d-flex justify-content-between align-items-baseline mb-3">
+                    <div>
+                      <span class="d-block text-earth-muted" style="font-size: 0.74rem;">Estimasi mulai</span>
+                      <span class="fw-bold fs-5 text-terracotta">{pkg.priceDisplay}</span>
+                      <span class="small text-earth-muted">/set</span>
+                    </div>
+                    <span class="small text-earth-muted">{pkg.leadTime}</span>
+                  </div>
+
+                  <div class="d-grid gap-2 d-sm-flex">
+                    <a
+                      href={`/paket/${pkg.slug}`}
+                      class="btn btn-earth-espresso btn-sm flex-grow-1 d-inline-flex align-items-center justify-content-center gap-1 py-2"
+                    >
+                      <span>Detail Paket</span>
+                      <Icon name="arrow-right" />
+                    </a>
+                    <a
+                      href={`https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(
+                        `Halo Admin TeraKarya, saya tertarik dengan paket "${pkg.title}". Mohon info harga pasti & penawarannya.`
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn btn-earth-primary btn-sm d-inline-flex align-items-center justify-content-center gap-1 py-2 px-3"
+                      aria-label={`Tanya ${pkg.title} via WhatsApp`}
+                    >
+                      <Icon name="whatsapp" />
+                      <span>Tanya WA</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        ))}
+      </div>
+
+      <p class="small text-earth-muted mt-4 mb-0 text-center fst-italic">
+        {PACKAGE_PRICE_DISCLAIMER}
+      </p>
+    </div>
+  </section>
+
+  <!-- 5. TESTIMONI KLIEN -->
+  <section class="py-5 bg-earth-sand border-top border-bottom" style="border-color: var(--earth-border) !important;">
+    <div class="container py-lg-4">
+      <div class="text-center mb-4">
+        <p class="small fw-bold text-uppercase text-earth-muted mb-3" style="letter-spacing: 0.08em;">
+          Dipercaya Perusahaan Swasta, FinTech, BUMN &amp; Instansi Pendidikan
+        </p>
+        <div class="row g-2 g-md-3 justify-content-center">
+          {CLIENT_LOGOS.map((client) => (
+            <div class="col-6 col-md-3">
+              <div
+                class="bg-white border rounded-3 py-2 px-3 small fw-bold text-espresso text-center h-100 d-flex align-items-center justify-content-center"
+                style="border-color: var(--earth-border) !important;"
+              >
+                {client}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="text-center mx-auto mt-5 mb-4" style="max-width: 600px;">
+        <span class="earth-badge-soft mb-2">Testimoni Klien</span>
+        <h2 class="h2 fw-bold text-espresso mb-0" style="letter-spacing: -0.02em;">
+          Cerita Kepuasan Mitra Pengadaan Kami
+        </h2>
+      </div>
+
+      <div class="row g-4">
+        {TESTIMONIALS.map((t) => (
+          <div class="col-12 col-md-4">
+            <blockquote class="earth-card h-100 p-4 mb-0 d-flex flex-column justify-content-between gap-4">
+              <div>
+                <div class="text-warning mb-2" aria-label="Rating 5 bintang">
+                  &#9733;&#9733;&#9733;&#9733;&#9733;
+                </div>
+                <p class="small text-espresso mb-0 fst-italic" style="line-height: 1.75;">
+                  &ldquo;{t.quote}&rdquo;
+                </p>
+              </div>
+
+              <footer class="d-flex align-items-center gap-3 pt-3 border-top" style="border-color: var(--earth-border) !important;">
+                <img
+                  src={t.image}
+                  alt={t.name}
+                  class="rounded-circle object-fit-cover flex-shrink-0 border"
+                  style="width: 52px; height: 52px; border-color: var(--earth-border) !important;"
+                />
+                <div class="min-w-0">
+                  <div class="fw-bold text-espresso small">{t.name}</div>
+                  <div class="text-earth-muted" style="font-size: 0.76rem; line-height: 1.35;">{t.role}</div>
+                  <div class="fw-semibold text-sage mt-1" style="font-size: 0.74rem;">{t.event}</div>
+                </div>
+              </footer>
+            </blockquote>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FAQ (DROPDOWN ACCORDION) -->
+  <section class="py-5 bg-earth-cream">
+    <div class="container py-lg-4">
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-9">
+          <div class="text-center mb-4">
+            <span class="earth-badge-soft mb-2">Pertanyaan Umum</span>
+            <h2 class="h2 fw-bold text-espresso mb-2" style="letter-spacing: -0.02em;">
+              FAQ Pemesanan Souvenir Kantor
+            </h2>
+            <p class="text-earth-muted mb-0">
+              Jawaban cepat seputar minimal order, custom logo, sample fisik, dan administrasi B2B.
+            </p>
+          </div>
+
+          <div class="accordion earth-accordion" id="landingFaqAccordion">
+            {LANDING_FAQS.map((faq, idx) => {
+              const headingId = `landingFaqHeading${idx}`;
+              const collapseId = `landingFaqCollapse${idx}`;
+              const isFirst = idx === 0;
+              return (
+                <div class="accordion-item">
+                  <h3 class="accordion-header" id={headingId}>
+                    <button
+                      class:list={['accordion-button', !isFirst && 'collapsed']}
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target={`#${collapseId}`}
+                      aria-expanded={isFirst ? 'true' : 'false'}
+                      aria-controls={collapseId}
+                    >
+                      {faq.question}
+                    </button>
+                  </h3>
+                  <div
+                    id={collapseId}
+                    class:list={['accordion-collapse collapse', isFirst && 'show']}
+                    aria-labelledby={headingId}
+                    data-bs-parent="#landingFaqAccordion"
+                  >
+                    <div class="accordion-body">
+                      {faq.answer}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. CTA PENUTUP -->
+  <section class="py-5 bg-earth-sand border-top" style="border-color: var(--earth-border) !important;">
+    <div class="container">
+      <div class="cta-earth-banner p-4 p-md-5 text-center shadow-lg">
+        <div class="mx-auto" style="max-width: 720px;">
+          <span
+            class="badge rounded-pill px-3 py-2 mb-3 fw-semibold"
+            style="background-color: rgba(217, 155, 82, 0.2); color: #f3e4cd;"
+          >
+            Gratis Konsultasi &amp; Mockup Digital
+          </span>
+          <h2 class="h2 fw-bold text-white mb-3" style="letter-spacing: -0.02em;">
+            Siap Menyiapkan Souvenir Kantor Terbaik untuk Perusahaan Anda?
+          </h2>
+          <p class="mb-4" style="color: #e2d3c3; line-height: 1.7;">
+            Kirimkan logo perusahaan dan perkiraan jumlah paket Anda. Tim TeraKarya siap menyusun rekomendasi item, mockup visual, dan penawaran harga terbaik hari ini.
+          </p>
+          <div class="d-grid gap-2 d-sm-flex justify-content-center">
+            <a
+              href={waConsultUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-earth-amber d-inline-flex align-items-center justify-content-center gap-2 px-4 py-3"
+            >
+              <Icon name="whatsapp" />
+              <span>Hubungi Admin ({SITE.whatsappDisplay})</span>
+            </a>
+            <a
+              href="/kontak"
+              class="btn btn-outline-light rounded-pill fw-semibold d-inline-flex align-items-center justify-content-center gap-2 px-4 py-3"
+            >
+              <span>Isi Form Penawaran</span>
+              <Icon name="arrow-right" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

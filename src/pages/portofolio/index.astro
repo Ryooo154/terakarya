@@ -1,0 +1,86 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import BreadcrumbHeader from '../../components/BreadcrumbHeader.astro';
+import Icon from '../../components/Icon.astro';
+import { PORTFOLIO_PROJECTS } from '../../data/portfolio';
+import { SITE } from '../../data/site';
+
+const waPortUrl = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(
+  'Halo Admin TeraKarya, saya melihat portofolio Anda dan ingin berdiskusi untuk pengadaan souvenir kantor kami.'
+)}`;
+---
+
+<Layout
+  title="Portofolio Klien Korporat — TeraKarya Souvenir"
+  description="Studi kasus pengadaan souvenir kantor custom untuk perbankan, BUMN, FinTech, dan instansi nasional bersama TeraKarya Souvenir."
+  currentPath="/portofolio"
+>
+  <BreadcrumbHeader
+    title="Portofolio Proyek Korporat"
+    subtitle="Rekam jejak hasil produksi souvenir kantor custom untuk ratusan acara perusahaan, onboarding karyawan, hingga forum nasional."
+    breadcrumbs={[
+      { label: 'Beranda', href: '/' },
+      { label: 'Portofolio' },
+    ]}
+  />
+
+  <section class="py-5 bg-earth-cream">
+    <div class="container">
+      <div class="row g-4">
+        {PORTFOLIO_PROJECTS.map((proj) => (
+          <div class="col-12 col-md-6">
+            <article class="earth-card h-100 d-flex flex-column">
+              <a href={`/portofolio/${proj.slug}`} class="earth-card-img-wrap d-block text-decoration-none">
+                <img src={proj.image} alt={proj.title} />
+                <span
+                  class="position-absolute top-0 start-0 m-3 badge rounded-pill px-3 py-2 fw-bold"
+                  style="background-color: rgba(59, 40, 30, 0.9); color: #f3e4cd; font-size: 0.72rem;"
+                >
+                  {proj.sector} &bull; {proj.quantity}
+                </span>
+              </a>
+
+              <div class="p-4 d-flex flex-column flex-grow-1 justify-content-between gap-3">
+                <div>
+                  <div class="small fw-semibold text-terracotta mb-1">{proj.client} &bull; {proj.year}</div>
+                  <h2 class="h5 fw-bold text-espresso mb-2">
+                    <a href={`/portofolio/${proj.slug}`} class="text-decoration-none text-espresso">
+                      {proj.title}
+                    </a>
+                  </h2>
+                  <p class="small text-earth-muted mb-0" style="line-height: 1.65;">
+                    {proj.summary}
+                  </p>
+                </div>
+
+                <div class="pt-3 border-top d-flex justify-content-between align-items-center" style="border-color: var(--earth-border) !important;">
+                  <span class="small text-earth-muted">Selesai: {proj.leadTimeActual}</span>
+                  <a href={`/portofolio/${proj.slug}`} class="btn btn-earth-espresso btn-sm d-inline-flex align-items-center gap-1 py-2 px-3">
+                    <span>Detail Proyek</span>
+                    <Icon name="arrow-right" />
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        ))}
+      </div>
+
+      <div class="cta-earth-banner p-4 p-md-5 text-center mt-5">
+        <h2 class="h3 fw-bold text-white mb-2">Ingin Proyek Anda Menjadi Portofolio Sukses Berikutnya?</h2>
+        <p class="mb-4 mx-auto" style="max-width: 600px; color: #e2d3c3;">
+          Konsultasikan target waktu, jumlah pesanan, dan detail logo perusahaan Anda bersama tim kami sekarang.
+        </p>
+        <a
+          href={waPortUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-earth-amber d-inline-flex align-items-center gap-2 px-4 py-3"
+        >
+          <Icon name="whatsapp" />
+          <span>Diskusi Proyek via WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

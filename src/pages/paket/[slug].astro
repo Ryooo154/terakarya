@@ -1,0 +1,316 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import BreadcrumbHeader from '../../components/BreadcrumbHeader.astro';
+import Icon from '../../components/Icon.astro';
+import {
+  SOUVENIR_PACKAGES,
+  PACKAGE_PRICE_DISCLAIMER,
+  type SouvenirPackage,
+} from '../../data/packages';
+import { SITE } from '../../data/site';
+
+export function getStaticPaths() {
+  return SOUVENIR_PACKAGES.map((pkg) => ({
+    params: { slug: pkg.slug },
+    props: { pkg },
+  }));
+}
+
+interface Props {
+  pkg: SouvenirPackage;
+}
+
+const { pkg } = Astro.props;
+const relatedPackages = SOUVENIR_PACKAGES.filter((p) => p.slug !== pkg.slug).slice(0, 3);
+
+const formatIDR = (val: number) =>
+  new Intl.NumberFormat('id-ID', {
+    style: 'currency',
+    currency: 'IDR',
+    maximumFractionDigits: 0,
+  }).format(val);
+
+const initialWaUrl = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(
+  `Halo Admin TeraKarya Souvenir, saya tertarik dengan paket "${pkg.title}" (estimasi ${pkg.minPax} set). Mohon informasi harga pasti dan penawaran resminya.`
+)}`;
+---
+
+<Layout
+  title={`${pkg.title} — TeraKarya Souvenir Kantor`}
+  description={pkg.shortDesc}
+  currentPath={`/paket/${pkg.slug}`}
+>
+  <BreadcrumbHeader
+    title={pkg.title}
+    subtitle={pkg.shortDesc}
+    breadcrumbs={[
+      { label: 'Beranda', href: '/' },
+      { label: 'Paket Souvenir', href: '/paket' },
+      { label: pkg.title },
+    ]}
+  />
+
+  <section class="py-5 bg-earth-cream">
+    <div class="container">
+      <!-- Ringkasan Visual & Deskripsi Atas -->
+      <div class="row g-4 g-lg-5 align-items-center mb-5">
+        <div class="col-12 col-lg-6">
+          <div class="rounded-4 overflow-hidden border shadow-sm bg-white" style="border-color: var(--earth-border) !important;">
+            <img
+              src={pkg.image}
+              alt={pkg.title}
+              class="w-100 d-block object-fit-cover"
+              style="aspect-ratio: 4 / 3;"
+            />
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6">
+          <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+            <span class="earth-badge-sage">{pkg.category}</span>
+            {pkg.badge && <span class="earth-badge-soft">{pkg.badge}</span>}
+          </div>
+
+          <h2 class="h3 fw-bold text-espresso mb-3">Tentang Paket Ini</h2>
+          <p class="text-earth-muted mb-4" style="line-height: 1.75;">
+            {pkg.fullDesc}
+          </p>
+
+          <div class="row g-3">
+            <div class="col-6 col-sm-4">
+              <div class="p-3 rounded-4 bg-white border h-100" style="border-color: var(--earth-border) !important;">
+                <span class="d-block text-earth-muted" style="font-size: 0.74rem;">Minimal Order</span>
+                <span class="fw-bold text-espresso fs-6">{pkg.minPax} Set</span>
+              </div>
+            </div>
+            <div class="col-6 col-sm-4">
+              <div class="p-3 rounded-4 bg-white border h-100" style="border-color: var(--earth-border) !important;">
+                <span class="d-block text-earth-muted" style="font-size: 0.74rem;">Estimasi Produksi</span>
+                <span class="fw-bold text-espresso fs-6">{pkg.leadTime}</span>
+              </div>
+            </div>
+            <div class="col-12 col-sm-4">
+              <div class="p-3 rounded-4 bg-white border h-100" style="border-color: var(--earth-border) !important;">
+                <span class="d-block text-earth-muted" style="font-size: 0.74rem;">Estimasi Mulai</span>
+                <span class="fw-bold text-terracotta fs-6">{pkg.priceDisplay}/set</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Konten Detail Kiri + Sticky Estimator Kanan -->
+      <div class="row g-4 g-lg-5">
+        <div class="col-12 col-lg-8 d-flex flex-column gap-4">
+          <!-- Isi Lengkap Paket -->
+          <div class="earth-card p-4 p-md-5">
+            <h2 class="h4 fw-bold text-espresso mb-3">Isi Lengkap dalam Paket</h2>
+            <div class="row g-3">
+              {pkg.itemsIncluded.map((item) => (
+                <div class="col-12 col-md-6">
+                  <div class="p-3 rounded-3 bg-earth-cream border d-flex align-items-start gap-2 h-100" style="border-color: var(--earth-border) !important;">
+                    <span class="text-sage flex-shrink-0 mt-1"><Icon name="check" /></span>
+                    <span class="small text-espresso fw-medium">{item}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <!-- Pilihan Branding Custom -->
+          <div class="earth-card p-4 p-md-5">
+            <h2 class="h4 fw-bold text-espresso mb-3">Opsi Branding &amp; Custom Logo</h2>
+            <ul class="list-unstyled d-flex flex-column gap-3 mb-0">
+              {pkg.brandingOptions.map((opt) => (
+                <li class="d-flex align-items-start gap-3">
+                  <span
+                    class="d-inline-flex align-items-center justify-content-center rounded-circle text-white flex-shrink-0"
+                    style="width: 28px; height: 28px; background-color: var(--earth-terracotta);"
+                  >
+                    <Icon name="award" />
+                  </span>
+                  <span class="text-earth-muted pt-1">{opt}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- Spesifikasi Teknis -->
+          <div class="earth-card p-4 p-md-5">
+            <h2 class="h4 fw-bold text-espresso mb-3">Spesifikasi &amp; Kemasan</h2>
+            <div class="table-responsive">
+              <table class="table table-borderless align-middle mb-0">
+                <tbody>
+                  {pkg.specifications.map((spec) => (
+                    <tr class="border-bottom" style="border-color: var(--earth-border) !important;">
+                      <th scope="row" class="ps-0 py-3 small text-earth-muted fw-semibold" style="width: 40%;">
+                        {spec.label}
+                      </th>
+                      <td class="pe-0 py-3 small text-espresso fw-bold">
+                        {spec.value}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sticky Booking & Estimasi Kanan -->
+        <div class="col-12 col-lg-4">
+          <aside class="sticky-sidebar-earth earth-card p-4 shadow-sm">
+            <div class="pb-3 mb-3 border-bottom" style="border-color: var(--earth-border) !important;">
+              <span class="text-uppercase fw-bold text-earth-muted" style="font-size: 0.72rem; letter-spacing: 0.06em;">
+                Estimasi Investasi Paket
+              </span>
+              <div class="d-flex align-items-baseline gap-1 mt-1">
+                <span class="fs-2 fw-bold text-espresso">{pkg.priceDisplay}</span>
+                <span class="small text-earth-muted">/ set</span>
+              </div>
+              <span class="small text-sage fw-semibold">Minimal pemesanan {pkg.minPax} set</span>
+            </div>
+
+            <div class="d-flex flex-column gap-3 mb-3">
+              <div>
+                <label for="pkgQtyInput" class="form-label small fw-bold text-espresso mb-1">
+                  Perkiraan Jumlah Pemesanan (Set)
+                </label>
+                <input
+                  id="pkgQtyInput"
+                  type="number"
+                  min={pkg.minPax}
+                  max="5000"
+                  value={pkg.minPax}
+                  class="form-control rounded-3 fw-semibold"
+                />
+              </div>
+
+              <div>
+                <label for="pkgBrandingSelect" class="form-label small fw-bold text-espresso mb-1">
+                  Preferensi Branding Logo
+                </label>
+                <select id="pkgBrandingSelect" class="form-select rounded-3 small">
+                  <option value="Sesuai rekomendasi tim TeraKarya">Rekomendasi Terbaik Tim TeraKarya</option>
+                  <option value="Laser Grafir + Blind Deboss">Laser Grafir &amp; Blind Deboss</option>
+                  <option value="UV Print Full Color">UV Print Full Color</option>
+                  <option value="Foil Stamping Gold/Copper">Foil Stamping (Emas / Tembaga)</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="pkgDateInput" class="form-label small fw-bold text-espresso mb-1">
+                  Target Tanggal Dibutuhkan
+                </label>
+                <input
+                  id="pkgDateInput"
+                  type="text"
+                  placeholder="Misal: 25 Januari 2027"
+                  class="form-control rounded-3 small"
+                />
+              </div>
+
+              <div class="p-3 rounded-3 bg-earth-sand border d-flex justify-content-between align-items-center" style="border-color: var(--earth-border) !important;">
+                <span class="small fw-semibold text-espresso">Estimasi Total</span>
+                <span id="pkgEstimateOut" class="fw-bold fs-5 text-terracotta">
+                  {formatIDR(pkg.priceFrom * pkg.minPax)}
+                </span>
+              </div>
+            </div>
+
+            <div class="d-grid gap-2 mb-3">
+              <a
+                id="pkgWaBtn"
+                href={initialWaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-earth-primary py-3 d-inline-flex align-items-center justify-content-center gap-2"
+              >
+                <Icon name="whatsapp" />
+                <span>Pesan &amp; Tanya Harga Pasti via WA</span>
+              </a>
+            </div>
+
+            <!-- Disclaimer Estimasi Harga yang Mengarah ke WA -->
+            <div class="p-3 rounded-3 bg-earth-terracotta-soft border" style="border-color: #e6c6b8 !important;">
+              <p class="mb-2 text-espresso" style="font-size: 0.8rem; line-height: 1.55;">
+                {PACKAGE_PRICE_DISCLAIMER}
+              </p>
+              <a
+                id="pkgWaInlineLink"
+                href={initialWaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="small fw-bold text-terracotta text-decoration-underline d-inline-flex align-items-center gap-1"
+              >
+                <Icon name="whatsapp" />
+                <span>Hubungi Admin WhatsApp ({SITE.whatsappDisplay})</span>
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Paket Terkait -->
+      <div class="mt-5 pt-5 border-top" style="border-color: var(--earth-border) !important;">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h2 class="h4 fw-bold text-espresso mb-0">Lihat Paket Souvenir Lainnya</h2>
+          <a href="/paket" class="small fw-bold text-terracotta text-decoration-none">Semua Paket &rarr;</a>
+        </div>
+        <div class="row g-4">
+          {relatedPackages.map((rel) => (
+            <div class="col-12 col-md-4">
+              <a href={`/paket/${rel.slug}`} class="earth-card h-100 d-flex flex-column text-decoration-none">
+                <div class="earth-card-img-wrap">
+                  <img src={rel.image} alt={rel.title} />
+                </div>
+                <div class="p-4 d-flex flex-column justify-content-between flex-grow-1 gap-2">
+                  <div>
+                    <span class="earth-badge-sage mb-2">{rel.category}</span>
+                    <h3 class="h6 fw-bold text-espresso mb-1">{rel.title}</h3>
+                  </div>
+                  <div class="fw-bold text-terracotta small">Estimasi mulai {rel.priceDisplay}/set</div>
+                </div>
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script define:vars={{ pkgTitle: pkg.title, pkgPrice: pkg.priceFrom, minPax: pkg.minPax, waNumber: SITE.whatsappNumber }}>
+  const qtyInput = document.getElementById('pkgQtyInput');
+  const brandingSelect = document.getElementById('pkgBrandingSelect');
+  const dateInput = document.getElementById('pkgDateInput');
+  const estOut = document.getElementById('pkgEstimateOut');
+  const waBtn = document.getElementById('pkgWaBtn');
+  const waInline = document.getElementById('pkgWaInlineLink');
+
+  const formatIdr = (num) =>
+    new Intl.NumberFormat('id-ID', {
+      style: 'currency',
+      currency: 'IDR',
+      maximumFractionDigits: 0,
+    }).format(num);
+
+  function syncWhatsappState() {
+    const qty = Math.max(1, Number(qtyInput?.value) || minPax);
+    const branding = brandingSelect?.value || 'Sesuai rekomendasi';
+    const targetDate = dateInput?.value?.trim() || 'Fleksibel';
+    const total = qty * pkgPrice;
+
+    if (estOut) estOut.textContent = formatIdr(total);
+
+    const msg = `Halo Admin TeraKarya Souvenir, saya tertarik dengan paket "${pkgTitle}" untuk sekitar ${qty} set (Branding: ${branding}, Target tanggal: ${targetDate}). Estimasi awal di website ${formatIdr(total)}. Mohon konfirmasi harga pasti & mockup desainnya.`;
+    const href = `https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`;
+
+    if (waBtn) waBtn.setAttribute('href', href);
+    if (waInline) waInline.setAttribute('href', href);
+  }
+
+  qtyInput?.addEventListener('input', syncWhatsappState);
+  brandingSelect?.addEventListener('change', syncWhatsappState);
+  dateInput?.addEventListener('input', syncWhatsappState);
+</script>

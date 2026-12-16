@@ -1,0 +1,48 @@
+---
+import { SITE } from '../data/site';
+import Icon from './Icon.astro';
+
+const waFloatingUrl = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(
+  'Halo Admin TeraKarya Souvenir, saya ingin menanyakan katalog & penawaran souvenir kantor.'
+)}`;
+---
+
+<div class="floating-actions-stack" aria-label="Aksi Cepat">
+  <button
+    id="btnScrollTop"
+    type="button"
+    class="btn-scroll-top"
+    aria-label="Kembali ke atas"
+    title="Kembali ke atas"
+  >
+    <Icon name="arrow-up" />
+  </button>
+
+  <a
+    id="floatingWa"
+    href={waFloatingUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="btn-floating-wa"
+    aria-label="Hubungi admin via WhatsApp"
+  >
+    <Icon name="whatsapp" />
+    <span class="d-none d-sm-inline">Chat WhatsApp</span>
+  </a>
+</div>
+
+<script>
+  const btnTop = document.getElementById('btnScrollTop');
+
+  const updateScrollTop = () => {
+    if (!btnTop) return;
+    btnTop.classList.toggle('is-visible', window.scrollY > 280);
+  };
+
+  btnTop?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  window.addEventListener('scroll', updateScrollTop, { passive: true });
+  updateScrollTop();
+</script>

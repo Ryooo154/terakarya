@@ -1,0 +1,124 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import BreadcrumbHeader from '../../components/BreadcrumbHeader.astro';
+import Icon from '../../components/Icon.astro';
+import { BLOG_POSTS } from '../../data/blog';
+---
+
+<Layout
+  title="Blog & Inspirasi Souvenir Kantor — TeraKarya Souvenir"
+  description="Artikel panduan memilih souvenir kantor, perbandingan teknik laser grafir dan emboss, serta tips merancang welcome kit karyawan."
+  currentPath="/blog"
+>
+  <BreadcrumbHeader
+    title="Blog & Panduan Souvenir Kantor"
+    subtitle="Wawasan praktis untuk tim HRD, panitia acara, dan procurement dalam memilih corporate gift yang berkesan dan bernilai guna."
+    breadcrumbs={[
+      { label: 'Beranda', href: '/' },
+      { label: 'Blog' },
+    ]}
+  />
+
+  <section class="py-5 bg-earth-cream">
+    <div class="container">
+      <!-- Search Bar Blog (Menggantikan Filter Kategori) -->
+      <div class="row justify-content-between align-items-center g-3 mb-4">
+        <div class="col-12 col-md-7 col-lg-6">
+          <label for="blogSearchInput" class="visually-hidden">Cari artikel souvenir kantor</label>
+          <div class="position-relative">
+            <span class="position-absolute top-50 start-0 translate-middle-y ms-3 text-earth-muted">
+              <Icon name="search" />
+            </span>
+            <input
+              id="blogSearchInput"
+              type="search"
+              class="form-control rounded-pill ps-5 py-3 border shadow-sm"
+              style="border-color: var(--earth-border) !important;"
+              placeholder="Cari artikel, panduan onboarding, laser grafir, eco gift..."
+            />
+          </div>
+        </div>
+        <div class="col-12 col-md-auto">
+          <span id="blogCountLabel" class="small text-earth-muted fw-semibold">
+            Menampilkan {BLOG_POSTS.length} artikel
+          </span>
+        </div>
+      </div>
+
+      <div id="blogEmptyState" class="d-none rounded-4 bg-white border p-5 text-center text-earth-muted mb-4">
+        Tidak ditemukan artikel yang sesuai dengan kata kunci pencarian Anda.
+      </div>
+
+      <div class="row g-4">
+        {BLOG_POSTS.map((post) => (
+          <div
+            class="col-12 col-md-6"
+            data-blog-card
+            data-blog-search={`${post.title} ${post.excerpt} ${post.tags.join(' ')}`.toLowerCase()}
+          >
+            <article class="earth-card h-100 d-flex flex-column">
+              <a href={`/blog/${post.slug}`} class="earth-card-img-wrap d-block text-decoration-none">
+                <img src={post.image} alt={post.title} />
+              </a>
+
+              <div class="p-4 d-flex flex-column flex-grow-1 justify-content-between gap-3">
+                <div>
+                  <div class="d-flex flex-wrap align-items-center gap-2 small text-earth-muted mb-2">
+                    <span>{post.publishedAt}</span>
+                    <span>&bull;</span>
+                    <span class="fw-semibold text-sage">{post.readTime}</span>
+                  </div>
+
+                  <h2 class="h5 fw-bold text-espresso mb-2 lh-snug">
+                    <a href={`/blog/${post.slug}`} class="text-decoration-none text-espresso">
+                      {post.title}
+                    </a>
+                  </h2>
+
+                  <p class="small text-earth-muted mb-0" style="line-height: 1.68;">
+                    {post.excerpt}
+                  </p>
+                </div>
+
+                <div class="pt-3 border-top d-flex align-items-center justify-content-between" style="border-color: var(--earth-border) !important;">
+                  <span class="small text-earth-muted fw-medium">Oleh {post.author}</span>
+                  <a
+                    href={`/blog/${post.slug}`}
+                    class="small fw-bold text-terracotta text-decoration-none d-inline-flex align-items-center gap-1"
+                  >
+                    <span>Baca Artikel</span>
+                    <Icon name="arrow-right" />
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const blogInput = document.getElementById('blogSearchInput') as HTMLInputElement | null;
+  const blogCards = document.querySelectorAll('[data-blog-card]');
+  const blogEmpty = document.getElementById('blogEmptyState');
+  const countLabel = document.getElementById('blogCountLabel');
+
+  blogInput?.addEventListener('input', () => {
+    const query = blogInput.value.trim().toLowerCase();
+    let visible = 0;
+
+    blogCards.forEach((card) => {
+      const text = card.getAttribute('data-blog-search') || '';
+      const matched = !query || text.includes(query);
+      card.classList.toggle('d-none', !matched);
+      if (matched) visible++;
+    });
+
+    if (countLabel) {
+      countLabel.textContent = `Menampilkan ${visible} artikel`;
+    }
+    blogEmpty?.classList.toggle('d-none', visible > 0);
+  });
+</script>

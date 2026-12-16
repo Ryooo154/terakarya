@@ -1,0 +1,158 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import BreadcrumbHeader from '../../components/BreadcrumbHeader.astro';
+import Icon from '../../components/Icon.astro';
+import { PORTFOLIO_PROJECTS, type PortfolioProject } from '../../data/portfolio';
+import { SITE } from '../../data/site';
+
+export function getStaticPaths() {
+  return PORTFOLIO_PROJECTS.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: PortfolioProject;
+}
+
+const { project } = Astro.props;
+const otherProjects = PORTFOLIO_PROJECTS.filter((p) => p.slug !== project.slug);
+const waProjectUrl = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(
+  `Halo Admin TeraKarya, saya tertarik dengan konsep proyek "${project.title}" dan ingin memesan paket serupa.`
+)}`;
+---
+
+<Layout
+  title={`${project.title} — Portofolio TeraKarya Souvenir`}
+  description={project.summary}
+  currentPath={`/portofolio/${project.slug}`}
+>
+  <BreadcrumbHeader
+    title={project.title}
+    subtitle={`${project.client} • ${project.sector} • ${project.quantity}`}
+    breadcrumbs={[
+      { label: 'Beranda', href: '/' },
+      { label: 'Portofolio', href: '/portofolio' },
+      { label: project.client },
+    ]}
+  />
+
+  <section class="py-5 bg-earth-cream">
+    <div class="container">
+      <div class="row g-4 g-lg-5">
+        <div class="col-12 col-lg-7">
+          <div class="rounded-4 overflow-hidden border shadow-sm mb-4" style="border-color: var(--earth-border) !important;">
+            <img
+              src={project.image}
+              alt={project.title}
+              class="w-100 d-block object-fit-cover"
+              style="aspect-ratio: 4 / 3;"
+            />
+          </div>
+
+          <div class="earth-card p-4 mb-4">
+            <h2 class="h5 fw-bold text-espresso mb-3">Tantangan &amp; Solusi Produksi</h2>
+            <p class="small text-earth-muted mb-3" style="line-height: 1.7;">
+              <strong class="text-espresso">Tantangan:</strong> {project.challenge}
+            </p>
+            <p class="small text-earth-muted mb-0" style="line-height: 1.7;">
+              <strong class="text-espresso">Solusi TeraKarya:</strong> {project.solution}
+            </p>
+          </div>
+
+          <div class="earth-card p-4">
+            <h2 class="h5 fw-bold text-espresso mb-3">Kutipan Klien</h2>
+            <blockquote class="mb-0">
+              <p class="fst-italic text-espresso mb-2" style="line-height: 1.7;">
+                &ldquo;{project.testimonialQuote}&rdquo;
+              </p>
+              <footer class="small fw-bold text-terracotta">&mdash; {project.testimonialAuthor}</footer>
+            </blockquote>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-5">
+          <aside class="sticky-sidebar-earth d-flex flex-column gap-4">
+            <div class="earth-card p-4">
+              <h2 class="h5 fw-bold text-espresso mb-3">Ringkasan Pengadaan</h2>
+              <ul class="list-unstyled d-flex flex-column gap-2 small mb-4">
+                <li class="d-flex justify-content-between py-2 border-bottom" style="border-color: var(--earth-border) !important;">
+                  <span class="text-earth-muted">Nama Klien</span>
+                  <span class="fw-bold text-espresso text-end">{project.client}</span>
+                </li>
+                <li class="d-flex justify-content-between py-2 border-bottom" style="border-color: var(--earth-border) !important;">
+                  <span class="text-earth-muted">Jumlah Produksi</span>
+                  <span class="fw-bold text-terracotta">{project.quantity}</span>
+                </li>
+                <li class="d-flex justify-content-between py-2 border-bottom" style="border-color: var(--earth-border) !important;">
+                  <span class="text-earth-muted">Durasi Pengerjaan</span>
+                  <span class="fw-bold text-espresso">{project.leadTimeActual}</span>
+                </li>
+                <li class="d-flex justify-content-between py-2">
+                  <span class="text-earth-muted">Tahun</span>
+                  <span class="fw-bold text-espresso">{project.year}</span>
+                </li>
+              </ul>
+
+              <h3 class="h6 fw-bold text-espresso mb-2">Item yang Diproduksi</h3>
+              <ul class="list-unstyled d-flex flex-column gap-2 small mb-4">
+                {project.itemsDelivered.map((item) => (
+                  <li class="d-flex align-items-start gap-2 text-earth-muted">
+                    <span class="text-sage flex-shrink-0 mt-1"><Icon name="check" /></span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <h3 class="h6 fw-bold text-espresso mb-2">Spesifikasi Branding</h3>
+              <ul class="list-unstyled d-flex flex-column gap-2 small mb-4">
+                {project.brandingSpecs.map((spec) => (
+                  <li class="d-flex align-items-start gap-2 text-earth-muted">
+                    <span class="text-terracotta flex-shrink-0 mt-1"><Icon name="award" /></span>
+                    <span>{spec}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div class="d-grid gap-2">
+                <a
+                  href={waProjectUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-earth-primary d-inline-flex align-items-center justify-content-center gap-2"
+                >
+                  <Icon name="whatsapp" />
+                  <span>Pesan Konsep Serupa via WA</span>
+                </a>
+                <a href="/paket" class="btn btn-earth-outline d-inline-flex align-items-center justify-content-center gap-2">
+                  <span>Lihat Katalog Paket</span>
+                </a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Proyek Lainnya -->
+      <div class="mt-5 pt-5 border-top" style="border-color: var(--earth-border) !important;">
+        <h2 class="h4 fw-bold text-espresso mb-4">Portofolio Lainnya</h2>
+        <div class="row g-4">
+          {otherProjects.map((rel) => (
+            <div class="col-12 col-md-4">
+              <a href={`/portofolio/${rel.slug}`} class="earth-card h-100 d-flex flex-column text-decoration-none">
+                <div class="earth-card-img-wrap">
+                  <img src={rel.image} alt={rel.title} />
+                </div>
+                <div class="p-3 p-md-4">
+                  <div class="small fw-semibold text-terracotta mb-1">{rel.client} &bull; {rel.quantity}</div>
+                  <h3 class="h6 fw-bold text-espresso mb-0">{rel.title}</h3>
+                </div>
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,412 @@
+export interface BlogSubsection {
+  subheading: string;
+  paragraphs: string[];
+}
+
+export interface BlogTable {
+  headers: string[];
+  rows: string[][];
+}
+
+export interface BlogSection {
+  id: string;
+  heading: string;
+  paragraphs: string[];
+  bullets?: string[];
+  subsections?: BlogSubsection[];
+  table?: BlogTable;
+}
+
+export interface BlogFaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface BlogPost {
+  slug: string;
+  title: string;
+  publishedAt: string;
+  readTime: string;
+  author: string;
+  authorRole: string;
+  image: string;
+  imageAlt: string;
+  excerpt: string;
+  callout: string;
+  tags: string[];
+  sections: BlogSection[];
+  faqs: BlogFaqItem[];
+}
+
+export const BLOG_POSTS: BlogPost[] = [
+  {
+    slug: 'menyusun-welcome-kit-karyawan-baru',
+    title: 'Cara Menyusun Welcome Kit Karyawan Baru untuk Hari Pertama yang Berkesan',
+    publishedAt: '16 Desember 2026',
+    readTime: '8 menit baca',
+    author: 'Tim Editorial HR dan Budaya Kerja',
+    authorRole: 'Praktisi People Operations',
+    image: '/images/blog-onboarding-desk.jpg',
+    imageAlt:
+      'Susunan welcome kit karyawan baru berisi buku catatan, tumbler, dan kartu ucapan di atas meja kerja',
+    excerpt:
+      'Pelajari cara menyusun welcome kit karyawan baru yang fungsional dan berkesan untuk meningkatkan retensi tim sejak hari pertama bekerja.',
+    callout:
+      'Menyusun welcome kit karyawan baru membutuhkan kombinasi perlengkapan kerja fungsional, atribut identitas perusahaan, dan pesan personal agar anggota tim merasa dihargai sejak hari pertama.',
+    tags: [
+      'welcome kit karyawan baru',
+      'onboarding',
+      'retensi karyawan',
+      'budaya perusahaan',
+      'hrd',
+      'souvenir kantor',
+    ],
+    sections: [
+      {
+        id: 'ringkasan-kunci',
+        heading: 'Poin Kunci Penyusunan Welcome Kit',
+        paragraphs: [
+          'Sebelum merancang isi paket penyambutan, berikut lima temuan utama yang perlu menjadi acuan divisi HRD dan tim pengadaan:',
+        ],
+        bullets: [
+          'Paket penyambutan kerja yang terstruktur membantu mempercepat adaptasi sosial serta pemahaman budaya organisasi bagi pegawai baru.',
+          'Menurut laporan Gallup tahun 2024 tentang pengalaman kerja global, hanya 12 persen karyawan yang menilai proses orientasi perusahaan mereka berjalan sangat baik.',
+          'Studi Brandon Hall Group yang dikutip oleh SHRM pada periode 2023–2025 menunjukkan bahwa proses onboarding terstruktur meningkatkan retensi karyawan baru hingga 82 persen.',
+          'Pemilihan barang bermanfaat seperti botol minum, buku catatan, dan perangkat kerja jauh lebih efektif daripada suvenir promosi semata.',
+          'Penyesuaian paket untuk pekerja kantor maupun pekerja jarak jauh memastikan seluruh anggota tim memperoleh pengalaman penyambutan yang setara.',
+        ],
+      },
+      {
+        id: 'apa-itu-welcome-kit',
+        heading: 'Apa Itu Welcome Kit Karyawan Baru dan Mengapa Penting bagi Perusahaan',
+        paragraphs: [
+          'Welcome kit karyawan baru adalah paket berisi perlengkapan kerja, materi orientasi, dan cendera mata bermerek yang diberikan perusahaan pada hari pertama pegawai bergabung.',
+          'Pemberian paket penyambutan ini bukan sekadar tradisi seremonial dari divisi sumber daya manusia. Dalam praktik manajemen sumber daya manusia modern, kesan pertama saat seseorang memasuki lingkungan kerja baru sangat menentukan tingkat keterikatan emosional mereka terhadap organisasi. Data Gallup tahun 2024 mengungkapkan bahwa 88 persen pekerja merasa organisasi tempat mereka bekerja belum optimal dalam menyambut karyawan baru. Ketidaksiapan perusahaan pada hari pertama sering kali memicu kecemasan, rasa terasing, dan penurunan motivasi kerja sejak minggu awal.',
+          'Selain membangun rasa memiliki, welcome kit karyawan baru berfungsi sebagai alat komunikasi visual yang memperkenalkan nilai inti perusahaan tanpa terkesan menggurui. Ketika seorang pegawai menerima kotak berisi perlengkapan yang rapi, bersih, dan langsung dapat digunakan untuk bekerja, perusahaan mengirimkan pesan kuat bahwa kehadiran individu tersebut telah dinantikan dan dipersiapkan dengan matang. Hal ini selaras dengan temuan Brandon Hall Group dalam publikasi SHRM periode 2023–2025 yang mencatat kenaikan produktivitas karyawan baru lebih dari 70 persen apabila perusahaan menerapkan sistem onboarding yang terorganisasi dengan baik.',
+        ],
+      },
+      {
+        id: 'komponen-utama',
+        heading: 'Apa Saja Komponen Utama dalam Menyusun Welcome Kit Karyawan Baru',
+        paragraphs: [
+          'Komponen utama dalam menyusun welcome kit karyawan baru mencakup perlengkapan kerja harian, dokumen orientasi praktis, atribut identitas merek, serta sentuhan pesan personal dari pimpinan. Agar paket penyambutan tidak berakhir menumpuk di laci meja, tim pengelola sumber daya manusia perlu membagi isi paket ke dalam empat kategori fungsional berikut ini.',
+        ],
+        subsections: [
+          {
+            subheading: 'Perlengkapan Kerja Harian yang Fungsional',
+            paragraphs: [
+              'Perlengkapan kerja harian membantu karyawan baru langsung produktif tanpa harus meminjam alat tulis dari rekan satu tim. Barang yang paling sering digunakan meliputi buku catatan bersampul keras, pulpen logam atau pulpen gel berkualitas baik, penyangga ponsel atau laptop, serta alas tetikus ergonomis. Jika perusahaan menyediakan perangkat elektronik seperti laptop dan tetikus nirkabel, pastikan seluruh kabel pengisi daya dan adaptor sudah terpasang rapi bersama paket tersebut.',
+            ],
+          },
+          {
+            subheading: 'Atribut Identitas dan Kebanggaan Merek',
+            paragraphs: [
+              'Atribut identitas perusahaan menumbuhkan rasa kebersamaan antara anggota tim lama dan anggota tim baru. Contoh item yang efektif mencakup kartu tanda pengenal beserta tali gantungan berdesain modern, kaus berbahan katun sejuk, jaket ringan, atau tas jinjing kanvas. Pilihlah desain logo yang minimalis dan estetis sehingga karyawan merasa percaya diri memakainya bahkan di luar jam kerja kantor.',
+            ],
+          },
+          {
+            subheading: 'Panduan Orientasi dan Peta Budaya Kerja',
+            paragraphs: [
+              'Dokumen orientasi memberikan kejelasan informasi mengenai alur kerja, struktur organisasi, dan fasilitas kantor pada minggu pertama. Anda dapat menyertakan buku saku ringkas yang memuat daftar kontak penting divisi IT dan HRD, jadwal kegiatan orientasi tujuh hari pertama, tata cara pengajuan cuti, serta rekomendasi tempat makan di sekitar kantor. Informasi praktis seperti ini mengurangi kebingungan administratif yang sering dialami pegawai baru.',
+            ],
+          },
+          {
+            subheading: 'Sentuhan Personal dari Pimpinan dan Rekan Tim',
+            paragraphs: [
+              'Sentuhan personal membedakan paket penyambutan yang tulus dari sekadar pembagian inventaris kantor standar. Sertakan kartu ucapan selamat datang yang ditandatangani langsung oleh manajer divisi atau direktur perusahaan dengan menyebut nama lengkap karyawan baru tersebut. Anda juga dapat menambahkan voucher kopi di kafe terdekat atau camilan sehat lokal sebagai bentuk perhatian hangat pada hari pertama.',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'langkah-sistematis',
+        heading: 'Bagaimana Langkah Sistematis Menyusun Welcome Kit Karyawan Baru',
+        paragraphs: [
+          'Langkah sistematis menyusun welcome kit karyawan baru dimulai dari pemetaan kebutuhan peran, penentuan anggaran, pemilihan vendor, hingga proses pengemasan dan evaluasi berkala. Mengikuti tahapan yang terencana mencegah pemborosan anggaran sekaligus memastikan tidak ada detail kecil yang terlewat sebelum tanggal mulai kerja karyawan.',
+        ],
+        bullets: [
+          'Menentukan tujuan dan karakter budaya perusahaan. Selaraskan pemilihan barang dengan nilai organisasi Anda, misalnya memilih produk ramah lingkungan dari bambu atau bahan daur ulang jika perusahaan mengusung prinsip keberlanjutan.',
+          'Menyusun daftar barang berdasarkan peran dan lokasi kerja. Bedakan kebutuhan antara karyawan yang bekerja penuh di kantor, karyawan lapangan, dan karyawan jarak jauh agar setiap item relevan dengan aktivitas harian mereka.',
+          'Menghitung alokasi anggaran per karyawan secara realistis. Tetapkan batas biaya per paket sejak awal tahun anggaran agar pengadaan tetap terkendali meskipun terjadi lonjakan rekrutmen pada kuartal tertentu.',
+          'Memilih pemasok suvenir dan percetakan yang terpercaya. Periksa sampel fisik produk sebelum memesan dalam jumlah besar untuk memastikan kualitas cetakan logo, ketahanan bahan, dan kerapian kotak kemasan.',
+          'Menyiapkan stok penyangga di ruang penyimpanan kantor. Simpan minimal lima hingga sepuluh paket siap pakai tanpa nama agar perusahaan tetap siap menyambut karyawan yang direkrut secara mendadak.',
+          'Melakukan evaluasi umpan balik setelah tiga puluh hari kerja. Kirimkan survei singkat kepada karyawan baru mengenai barang mana yang paling bermanfaat dan barang apa yang perlu diperbaiki pada gelombang berikutnya.',
+        ],
+      },
+      {
+        id: 'perbandingan-anggaran',
+        heading: 'Bagaimana Perbandingan Paket Welcome Kit Berdasarkan Skala Anggaran Perusahaan',
+        paragraphs: [
+          'Perbandingan paket welcome kit berdasarkan skala anggaran membantu perusahaan menyesuaikan kualitas perlengkapan kerja tanpa membebani arus kas operasional bisnis. Setiap perusahaan memiliki kapasitas finansial yang berbeda, namun kesan berkesan tetap dapat diciptakan pada berbagai tingkat anggaran melalui pemilihan barang yang tepat sasaran.',
+        ],
+        table: {
+          headers: [
+            'Kategori Paket',
+            'Kisaran Biaya per Paket',
+            'Rekomendasi Isi Paket',
+            'Target Penerima Utama',
+          ],
+          rows: [
+            [
+              'Paket Esensial',
+              'Rp150.000 hingga Rp300.000',
+              'Buku catatan, pulpen, stiker logo, tali kartu pengenal, kartu ucapan personal',
+              'Pekerja magang, staf operasional, rekrutmen massal',
+            ],
+            [
+              'Paket Standar Profesional',
+              'Rp350.000 hingga Rp650.000',
+              'Tumbler tahan panas, kaus katun, buku catatan, pulpen, tas jinjing kanvas, buku saku orientasi',
+              'Staf tetap, spesialis divisi, tim kreatif dan teknis',
+            ],
+            [
+              'Paket Eksekutif dan Pimpinan',
+              'Rp750.000 hingga Rp1.500.000',
+              'Ransel laptop, botol minum vakum premium, jaket perusahaan, pengisi daya nirkabel, kotak kemasan keras',
+              'Manajer, kepala divisi, eksekutif senior',
+            ],
+          ],
+        },
+      },
+      {
+        id: 'kesalahan-umum',
+        heading: 'Apa Saja Kesalahan Umum saat Menyiapkan Paket Penyambutan Karyawan',
+        paragraphs: [
+          'Kesalahan umum saat menyiapkan paket penyambutan karyawan meliputi keterlambatan pengiriman paket, pemilihan barang berkualitas rendah, serta penyertaan dokumen tebal yang membosankan. Menghindari kekeliruan berikut ini akan menjaga reputasi profesional perusahaan di mata talenta baru yang baru saja bergabung.',
+        ],
+        bullets: [
+          'Mengirimkan paket setelah minggu pertama berlalu. Dampak psikologis terbesar terjadi pada hari pertama, sehingga keterlambatan distribusi menghilangkan momen penyambutan yang seharusnya istimewa.',
+          'Memilih barang promosi murahan yang mudah rusak. Pulpen yang macet atau tumbler yang bocor justru menciptakan persepsi bahwa perusahaan kurang memperhatikan standar kualitas.',
+          'Menempelkan logo perusahaan berukuran terlalu besar pada pakaian. Karyawan cenderung enggan mengenakan jaket atau kaus dengan cetakan merek yang mencolok di tempat umum.',
+          'Mengabaikan ukuran pakaian karyawan sebelum hari pertama. Menanyakan ukuran kaus atau jaket saat proses penandatanganan kontrak kerja mencegah kesalahan ukuran yang membuat pakaian tidak terpakai.',
+          'Memasukkan terlalu banyak brosur aturan dan sanksi disiplin. Hari pertama sebaiknya berfokus pada penyambutan hangat dan pengenalan tim, bukan dokumen legal yang kaku.',
+        ],
+      },
+      {
+        id: 'kesimpulan',
+        heading: 'Mulai Rancang Paket Penyambutan Karyawan Baru Perusahaan Anda',
+        paragraphs: [
+          'Hari pertama kerja adalah fondasi utama yang menentukan seberapa lama dan seberapa antusias seorang talenta bertahan di perusahaan Anda. Susun daftar perlengkapan yang relevan, selaraskan desain dengan karakter merek, dan pastikan setiap paket tiba tepat waktu sebelum karyawan memulai tugas perdananya.',
+          'Apabila tim Anda membutuhkan bantuan merancang serta memproduksi paket suvenir kantor yang rapi dan berkelas, segera konsultasikan kebutuhan jumlah dan desain perusahaan Anda bersama vendor suvenir terpercaya sekarang juga.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Kapan waktu paling tepat memberikan welcome kit kepada karyawan baru?',
+        answer:
+          'Waktu paling tepat memberikan welcome kit adalah tepat sebelum jam kerja dimulai pada hari pertama sehingga paket sudah tersedia rapi di atas meja kerja saat karyawan tiba. Untuk karyawan jarak jauh, paket sebaiknya dikirimkan melalui jasa ekspedisi agar tiba maksimal dua hari sebelum tanggal mulai kerja resmi.',
+      },
+      {
+        question: 'Berapa anggaran ideal yang perlu disiapkan perusahaan untuk satu welcome kit?',
+        answer:
+          'Anggaran ideal untuk satu paket welcome kit umumnya berkisar antara Rp250.000 hingga Rp600.000 per karyawan, tergantung pada tingkat jabatan dan industri perusahaan. Alokasi dana ini jauh lebih hemat dibandingkan biaya rekrutmen ulang akibat karyawan mengundurkan diri pada masa percobaan.',
+      },
+      {
+        question: 'Apakah perusahaan kecil atau rintisan tetap perlu menyiapkan welcome kit?',
+        answer:
+          'Perusahaan kecil dan rintisan tetap perlu menyiapkan welcome kit karena paket sederhana berisi kartu ucapan tulisan tangan, buku catatan, dan kaus tim sudah mampu membangun ikatan emosional yang kuat. Konsistensi perhatian jauh lebih bermakna dibandingkan kemewahan harga barang.',
+      },
+      {
+        question: 'Bagaimana cara menyesuaikan welcome kit untuk karyawan yang bekerja dari rumah?',
+        answer:
+          'Penyesuaian welcome kit untuk karyawan yang bekerja dari rumah dilakukan dengan berfokus pada perlengkapan pendukung ruang kerja pribadi seperti penyangga laptop, lampu meja ringkas, tumbler, dan camilan pendamping kerja. Pastikan alamat pengiriman dan nomor telepon penerima telah dikonfirmasi ulang oleh tim HRD.',
+      },
+      {
+        question: 'Siapa yang bertanggung jawab mengelola pengadaan welcome kit di perusahaan?',
+        answer:
+          'Pengelolaan pengadaan welcome kit umumnya dipimpin oleh divisi Human Resources atau People Operations bekerja sama dengan tim pengadaan barang dan desain grafis internal. Kolaborasi lintas divisi ini memastikan keselarasan antara estetika merek, fungsi barang, dan jadwal masuk karyawan baru.',
+      },
+    ],
+  },
+  {
+    slug: 'ide-suvenir-kantor-custom-bermanfaat',
+    title: 'Ide Suvenir Kantor Custom yang Bermanfaat untuk Kerja',
+    publishedAt: '16 Desember 2026',
+    readTime: '8 menit baca',
+    author: 'Tim Editorial Pengadaan dan Branding Korporat',
+    authorRole: 'Praktisi Komunikasi Merek dan Merchandise',
+    image: '/images/pkg-executive-set.jpg',
+    imageAlt:
+      'Koleksi ide suvenir kantor custom berupa tumbler vakum, buku catatan kulit sintetis, dan pulpen logam di atas meja kerja',
+    excerpt:
+      'Temukan beragam ide suvenir kantor custom yang fungsional, awet, dan mendukung aktivitas kerja harian karyawan maupun klien bisnis Anda.',
+    callout:
+      'Ide suvenir kantor custom yang efektif memadukan fungsi kerja harian, daya tahan material, serta tampilan logo perusahaan yang rapi agar dipakai secara rutin.',
+    tags: [
+      'ide suvenir kantor custom',
+      'merchandise perusahaan',
+      'perlengkapan meja kerja',
+      'branding korporat',
+      'hadiah klien bisnis',
+      'pengadaan suvenir',
+    ],
+    sections: [
+      {
+        id: 'poin-kunci-suvenir',
+        heading: 'Poin Kunci Pemilihan Suvenir Kantor Custom',
+        paragraphs: [
+          'Sebelum menentukan item merchandise perusahaan, perhatikan lima temuan riset dan praktik pengadaan berikut:',
+        ],
+        bullets: [
+          'Pemilihan barang yang mendukung aktivitas kerja meningkatkan intensitas penggunaan merek oleh karyawan maupun klien setiap hari.',
+          'Berdasarkan laporan Global Ad Impressions dari Advertising Specialty Institute tahun 2024, 85 persen penerima produk promosi mengingat nama pengiklan atau perusahaan yang memberikan barang fungsional seperti perlengkapan minum dan tas kerja.',
+          'Studi Promotional Products Association International pada periode 2024–2025 mencatat bahwa 73 persen konsumen lebih menyukai suvenir perusahaan yang memiliki kegunaan praktis dibandingkan barang pajangan semata.',
+          'Material produk seperti baja tahan karat, katun kombed, dan kulit sintetis memberikan kesan profesional sekaligus memperpanjang usia pakai cendera mata.',
+          'Penyesuaian teknik cetak logo seperti grafir laser atau UV print menjaga estetika merek agar tidak mudah pudar saat digunakan.',
+        ],
+      },
+      {
+        id: 'apa-itu-suvenir-kantor',
+        heading: 'Apa Itu Suvenir Kantor Custom dan Mengapa Penting bagi Perusahaan',
+        paragraphs: [
+          'Suvenir kantor custom adalah perlengkapan kerja atau cendera mata yang dirancang khusus dengan identitas visual perusahaan untuk memperkuat hubungan profesional dengan karyawan dan klien.',
+          'Dalam strategi komunikasi korporat modern, pemberian suvenir kantor custom bukan sekadar pelengkap acara seminar atau perayaan ulang tahun perusahaan. Barang fungsional yang hadir di atas meja kerja menjadi media pengingat merek yang bekerja secara alami tanpa terkesan memaksa. Data Advertising Specialty Institute tahun 2024 menunjukkan bahwa satu unit perlengkapan minum bermerek mampu menghasilkan lebih dari 3.100 impresi visual selama masa pakainya. Angka tersebut membuktikan bahwa investasi pada cendera mata berkualitas memberikan nilai eksposur jangka panjang yang jauh lebih efisien dibandingkan media cetak sekali buang.',
+          'Selain berfungsi sebagai sarana promosi, suvenir kantor custom juga berperan membangun rasa memiliki di kalangan internal perusahaan. Ketika staf menerima perlengkapan kerja yang seragam, nyaman, dan dirancang dengan selera estetika yang baik, tercipta kebanggaan tersendiri saat menggunakannya di ruang rapat maupun di tempat umum. Menurut riset Promotional Products Association International periode 2024–2025, perusahaan yang rutin memberikan apresiasi berupa merchandise fungsional mengalami peningkatan sentimen positif dari mitra bisnis maupun karyawan internal.',
+        ],
+      },
+      {
+        id: 'ide-suvenir-bermanfaat',
+        heading: 'Apa Saja Ide Suvenir Kantor Custom yang Paling Bermanfaat',
+        paragraphs: [
+          'Ide suvenir kantor custom yang paling bermanfaat mencakup botol minum vakum, buku catatan kerja, tas laptop, aksesori pengatur kabel, serta pakaian tim yang nyaman. Memilih barang yang relevan dengan rutinitas kerja memastikan anggaran pengadaan perusahaan tidak terbuang untuk benda yang hanya berakhir di dalam laci.',
+        ],
+        subsections: [
+          {
+            subheading: 'Botol Minum atau Tumbler Vakum Tahan Suhu',
+            paragraphs: [
+              'Tumbler vakum berbahan baja tahan karat menjadi pilihan utama karena membantu menjaga hidrasi pekerja sepanjang jam operasional kantor. Produk ini digunakan berulang kali di meja kerja, ruang rapat, hingga perjalanan dinas luar kota. Perusahaan dapat memilih kapasitas 500 hingga 750 mililiter dengan lapisan cat bubuk anti gores agar logo terlihat tajam dan tidak licin saat digenggam.',
+            ],
+          },
+          {
+            subheading: 'Buku Catatan Kerja dan Pulpen Logam',
+            paragraphs: [
+              'Buku catatan ukuran A5 bersampul kulit sintetis atau karton daur ulang tebal tetap dibutuhkan untuk mencatat poin diskusi rapat dan perencanaan tugas harian. Padukan buku catatan tersebut dengan pulpen logam bertinta halus yang dapat diisi ulang. Kombinasi alat tulis yang kokoh memberikan kesan rapi dan profesional saat karyawan bertemu dengan klien eksternal.',
+            ],
+          },
+          {
+            subheading: 'Tas Laptop dan Ransel Kerja Minimalis',
+            paragraphs: [
+              'Tas laptop berbahan nilon anti air atau kanvas tebal sangat dihargai oleh karyawan dengan mobilitas tinggi maupun pekerja hibrida. Desain kompartemen yang rapi untuk menyimpan komputer jinjing, pengisi daya, dan dokumen menjadikan tas ini dipakai hampir setiap hari kerja. Penempatan emblem logam kecil atau bordir monokrom pada bagian depan tas menjaga tampilan tetap elegan dan tidak mencolok.',
+            ],
+          },
+          {
+            subheading: 'Pengatur Kabel dan Aksesori Meja Ergonomis',
+            paragraphs: [
+              'Pengatur kabel elektronik, alas tetikus berbahan kulit sintetis, serta penyangga ponsel lipat berbahan aluminium membantu menciptakan ruang kerja yang tertata rapi. Aksesori meja berukuran ringkas ini sangat cocok dijadikan bingkisan acara pelatihan, peluncuran produk, maupun paket penyambutan karyawan baru karena mudah dikemas dan dikirim ke berbagai kota.',
+            ],
+          },
+          {
+            subheading: 'Pakaian Tim Berbahan Sejuk dan Nyaman',
+            paragraphs: [
+              'Kaus polo berbahan katun pique, jaket ringan tahan angin, atau sweter beritsleting berfungsi sebagai identitas visual tim saat menghadiri pameran dagang maupun kegiatan luar ruang perusahaan. Pastikan pemilihan bahan menyesuaikan iklim tropis agar karyawan merasa nyaman memakainya dalam durasi lama.',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'memilih-sesuai-acara',
+        heading: 'Bagaimana Cara Memilih Suvenir Kantor Custom Sesuai Tujuan Acara',
+        paragraphs: [
+          'Cara memilih suvenir kantor custom sesuai tujuan acara dilakukan dengan memetakan profil penerima, durasi penggunaan barang, serta karakter pesan merek yang ingin disampaikan. Setiap agenda bisnis memiliki dinamika interaksi yang berbeda sehingga spesifikasi suvenir perlu disesuaikan secara cermat.',
+        ],
+        bullets: [
+          'Kebutuhan penyambutan karyawan baru. Fokuskan pilihan pada paket perlengkapan kerja harian seperti tumbler, buku catatan, pulpen, dan tali gantungan kartu identitas agar pegawai baru langsung siap bekerja pada hari pertama.',
+          'Kebutuhan bingkisan klien dan mitra bisnis utama. Pilihlah produk bernilai guna tinggi dengan kemasan kotak eksklusif seperti set pengisi daya nirkabel, botol minum vakum premium, atau tempat kartu nama logam untuk mencerminkan penghargaan profesional.',
+          'Kebutuhan seminar, konferensi, dan pelatihan massal. Gunakan barang yang ringan, mudah dibawa pulang peserta, dan memiliki area cetak logo yang jelas seperti tas jinjing kanvas, buku saku, atau penyangga ponsel lipat.',
+          'Kebutuhan kampanye ramah lingkungan perusahaan. Pilihlah produk berbahan bambu alami, gandum daur ulang, atau kain blacu organik untuk menegaskan komitmen keberlanjutan organisasi Anda kepada publik.',
+        ],
+      },
+      {
+        id: 'perbandingan-kategori',
+        heading: 'Bagaimana Perbandingan Kategori Suvenir Kantor Berdasarkan Fungsi dan Anggaran',
+        paragraphs: [
+          'Perbandingan kategori suvenir kantor berdasarkan fungsi dan anggaran membantu tim pengadaan menyeimbangkan kualitas material produk dengan alokasi dana divisi yang tersedia. Tabel berikut merangkum klasifikasi suvenir kantor custom yang umum digunakan perusahaan di Indonesia beserta kisaran biaya dan konteks pemakaiannya.',
+        ],
+        table: {
+          headers: [
+            'Kategori Suvenir',
+            'Contoh Produk Utama',
+            'Kisaran Biaya per Unit',
+            'Konteks Penggunaan Ideal',
+          ],
+          rows: [
+            [
+              'Perlengkapan Tulis dan Meja',
+              'Buku catatan A5, pulpen logam, alas tetikus, pengatur kabel',
+              'Rp35.000 hingga Rp95.000',
+              'Seminar korporat, pelatihan staf, acara komunitas',
+            ],
+            [
+              'Perlengkapan Minum dan Makan',
+              'Tumbler vakum baja tahan karat, kotak makan lipat',
+              'Rp85.000 hingga Rp180.000',
+              'Hadiah karyawan, kampanye kantor hijau, suvenir rapat',
+            ],
+            [
+              'Pakaian dan Aksesori Bawaan',
+              'Kaus polo bordir, tas jinjing kanvas, ransel laptop',
+              'Rp90.000 hingga Rp350.000',
+              'Kegiatan gathering perusahaan, seragam pameran, paket eksekutif',
+            ],
+            [
+              'Perangkat Teknologi Ringkas',
+              'Pengisi daya nirkabel, penyangga laptop aluminium, hub USB',
+              'Rp120.000 hingga Rp300.000',
+              'Bingkisan akhir tahun klien, apresiasi pencapaian target tim',
+            ],
+          ],
+        },
+      },
+      {
+        id: 'kesalahan-pemesanan',
+        heading: 'Apa Saja Kesalahan yang Sering Terjadi saat Memesan Suvenir Kantor Custom',
+        paragraphs: [
+          'Kesalahan yang sering terjadi saat memesan suvenir kantor custom meliputi pemilihan vendor tanpa sampel fisik, ukuran logo yang terlalu dominan, serta jadwal pemesanan yang terlalu mepet. Menghindari lima kekeliruan berikut ini menjaga kelancaran distribusi acara sekaligus melindungi reputasi kualitas merek perusahaan Anda.',
+        ],
+        bullets: [
+          'Memesan produksi massal tanpa memeriksa sampel fisik terlebih dahulu. Tampilan warna pada layar komputer sering kali berbeda dengan hasil cetak nyata pada permukaan logam, kain, maupun kulit sintetis.',
+          'Mencetak logo perusahaan dalam ukuran terlalu besar di seluruh permukaan barang. Penerima cenderung enggan membawa tas atau memakai pakaian yang terlihat seperti papan iklan berjalan, sehingga logo kecil dan proporsional jauh lebih disukai.',
+          'Mengabaikan batas waktu produksi dan pengiriman logistik. Pemesanan yang dilakukan kurang dari dua minggu sebelum acara berisiko mengalami keterlambatan akibat antrean mesin cetak atau kendala ekspedisi.',
+          'Memilih produk dengan harga termurah tanpa mengecek ketahanan fungsi dasar. Resleting tas yang macet atau tutup botol minum yang bocor akan menurunkan citra profesional perusahaan pemberi suvenir.',
+          'Melupakan kualitas kotak kemasan luar. Barang berkualitas tinggi tetap terlihat kurang berkelas apabila diserahkan dalam kantong plastik tipis tanpa kotak pelindung yang rapi.',
+        ],
+      },
+      {
+        id: 'penutup-suvenir',
+        heading: 'Konsultasikan Kebutuhan Suvenir Kantor Custom Perusahaan Anda',
+        paragraphs: [
+          'Memilih suvenir kantor custom yang tepat merupakan investasi jangka panjang untuk memperkuat citra merek dan membangun hubungan hangat dengan tim maupun mitra bisnis. Tentukan jenis barang yang paling relevan dengan aktivitas harian penerima, pilih material yang kokoh, dan pastikan hasil cetak logo terlihat bersih serta proporsional.',
+          'Apabila Anda sedang merencanakan pengadaan cendera mata perusahaan untuk acara mendatang, diskusikan spesifikasi produk, pilihan bahan, serta simulasi anggaran bersama tim produksi suvenir berpengalaman sekarang juga.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Berapa jumlah pemesanan minimum untuk pembuatan suvenir kantor custom?',
+        answer:
+          'Jumlah pemesanan minimum untuk suvenir kantor custom umumnya dimulai dari 30 hingga 50 unit per jenis barang, tergantung pada kompleksitas teknik cetak logo yang digunakan. Pemesanan di atas 100 unit biasanya mendapatkan potongan harga satuan yang lebih kompetitif dari pihak produsen.',
+      },
+      {
+        question: 'Teknik cetak apa yang paling tahan lama untuk logo perusahaan pada suvenir?',
+        answer:
+          'Teknik grafir laser untuk permukaan logam dan bambu serta bordir komputer untuk bahan kain merupakan metode aplikasi logo paling tahan lama karena menyatu langsung dengan material produk dan tidak mudah terkelupas akibat gesekan maupun pencucian.',
+      },
+      {
+        question: 'Bagaimana cara memilih warna suvenir kantor agar selaras dengan identitas merek?',
+        answer:
+          'Pemilihan warna suvenir sebaiknya memadukan warna netral seperti hitam arang, biru dongker, putih gading, atau abu-abu sebagai warna dasar produk, lalu menempatkan warna utama identitas perusahaan pada bagian logo atau aksen kemasan.',
+      },
+      {
+        question: 'Berapa lama waktu produksi yang dibutuhkan untuk suvenir kantor custom?',
+        answer:
+          'Waktu produksi rata-rata berkisar antara 7 hingga 14 hari kerja setelah desain akhir dan sampel disetujui, belum termasuk durasi pengiriman ekspedisi ke lokasi kantor Anda.',
+      },
+      {
+        question: 'Apakah suvenir kantor custom dapat dikemas dalam satu paket kotak hadiah?',
+        answer:
+          'Suvenir kantor custom dapat dikemas menjadi satu set kotak hadiah terpadu menggunakan kotak karton keras dengan sekat busa khusus sehingga beberapa item seperti tumbler, buku catatan, dan pulpen tersusun rapi dalam satu wadah.',
+      },
+    ],
+  },
+];
